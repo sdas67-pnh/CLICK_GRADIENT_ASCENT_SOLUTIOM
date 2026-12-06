@@ -1,0 +1,44 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import JSON as JSON
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -513,6 +513,31 @@
+             matched = (c for c in str_choices if c.lower().startswith(incomplete))
+ 
+         return [CompletionItem(c) for c in matched]
++
++
++class JSON(ParamType[t.Any]):
++    """Decode string values as JSON.
++
++    Non-string values are returned unchanged.
++    """
++
++    name = "JSON"
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "JSON"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        if not isinstance(value, str):
++            return value
++
++        import json
++
++        try:
++            return json.loads(value)
++        except ValueError:
++            self.fail(f"Invalid JSON value: {value!r}", param, ctx)
+ 
+ 
+ class DateTimeInfoDict(ParamTypeInfoDict):

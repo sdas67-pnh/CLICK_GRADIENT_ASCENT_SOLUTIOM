@@ -1,0 +1,12 @@
+[
+  "tests/test_feature.py::test_json_is_public_in_both_modules_with_json_name",
+  "tests/test_feature.py::test_json_decodes_standard_json_values",
+  "tests/test_feature.py::test_json_decodes_environment_variable_values",
+  "tests/test_feature.py::test_json_decodes_string_defaults",
+  "tests/test_feature.py::test_json_preserves_already_decoded_defaults",
+  "tests/test_feature.py::test_json_decodes_prompt_values",
+  "tests/test_feature.py::test_json_invalid_empty_option_value_has_exact_error_output",
+  "tests/test_feature.py::test_json_invalid_whitespace_value_reports_original_input",
+  "tests/test_feature.py::test_json_matches_standard_decoder_for_constants_and_duplicate_keys",
+  "tests/test_feature.py::test_json_option_help_uses_json_metavar"
+]

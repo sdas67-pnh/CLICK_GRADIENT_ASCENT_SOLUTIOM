@@ -1,0 +1,34 @@
+[
+  {
+    "name": "single:gpt-6-luna",
+    "reader_model": null,
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 1,
+    "corrections": "",
+    "words": 567,
+    "calls": 1,
+    "tokens_out": 3620,
+    "usd": 0.001279,
+    "error": ""
+  },
+  {
+    "name": "read:gpt-6-luna->write:gpt-6-luna",
+    "reader_model": "openai/gpt-6-luna",
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 1,
+    "corrections": "- `max_count` is not currently a named `Option.__init__` parameter; the source shows no max-count validation or runtime behavior.\n- The excerpts show the zero default for an unprovided count option, but do not show that its parsed value is an occurrence count or that it cannot fail.",
+    "words": 630,
+    "calls": 2,
+    "tokens_out": 6122,
+    "usd": 0.002095,
+    "error": ""
+  }
+]

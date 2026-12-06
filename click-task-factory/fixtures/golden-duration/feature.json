@@ -1,0 +1,8 @@
+{
+  "task_id": "click-duration-type",
+  "title": "click.Duration parameter type",
+  "category": "parsing",
+  "summary": "Add a click.Duration parameter type that converts strings such as 1h30m into datetime.timedelta, with optional min/max bounds and exact error messages.",
+  "files_touched": ["src/click/types.py", "src/click/__init__.py"],
+  "prompt_version": "v1"
+}

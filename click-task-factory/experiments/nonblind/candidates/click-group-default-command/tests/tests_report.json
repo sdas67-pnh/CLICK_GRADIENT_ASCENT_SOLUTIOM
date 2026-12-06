@@ -1,0 +1,61 @@
+{
+  "task_id": "click-group-default-command",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "dffe6390e73545593e3d7275bdedf835a1d38b8016ef03959d285ace9ddc6098",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_group_decorator_dispatches_default_command",
+    "test_group_class_dispatches_default_with_invoke_without_command",
+    "test_default_sets_invoked_subcommand_and_preserves_callback_order",
+    "test_explicit_command_and_unknown_command_do_not_fall_back_to_default",
+    "test_unregistered_default_raises_no_such_command",
+    "test_explicit_no_args_is_help_takes_precedence_over_default",
+    "test_help_option_is_parsed_before_default_dispatch"
+  ],
+  "fail_to_pass_count": 7,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_group_decorator_dispatches_default_command",
+      "tests/test_feature.py::test_group_class_dispatches_default_with_invoke_without_command",
+      "tests/test_feature.py::test_default_sets_invoked_subcommand_and_preserves_callback_order",
+      "tests/test_feature.py::test_explicit_command_and_unknown_command_do_not_fall_back_to_default",
+      "tests/test_feature.py::test_unregistered_default_raises_no_such_command",
+      "tests/test_feature.py::test_explicit_no_args_is_help_takes_precedence_over_default",
+      "tests/test_feature.py::test_help_option_is_parsed_before_default_dispatch"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_group_decorator_dispatches_default_command",
+      "tests/test_feature.py::test_group_class_dispatches_default_with_invoke_without_command",
+      "tests/test_feature.py::test_default_sets_invoked_subcommand_and_preserves_callback_order",
+      "tests/test_feature.py::test_explicit_command_and_unknown_command_do_not_fall_back_to_default",
+      "tests/test_feature.py::test_unregistered_default_raises_no_such_command",
+      "tests/test_feature.py::test_explicit_no_args_is_help_takes_precedence_over_default",
+      "tests/test_feature.py::test_help_option_is_parsed_before_default_dispatch"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

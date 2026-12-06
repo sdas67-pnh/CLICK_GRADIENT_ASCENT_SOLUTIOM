@@ -1,0 +1,14 @@
+[
+  "tests/test_feature.py::test_argument_help_shows_configured_default",
+  "tests/test_feature.py::test_empty_argument_help_shows_default_without_leading_space",
+  "tests/test_feature.py::test_callable_default_is_evaluated_again_for_a_later_help_request",
+  "tests/test_feature.py::test_context_default_map_value_is_shown",
+  "tests/test_feature.py::test_non_none_falsy_defaults_are_shown[0-[default: 0]]",
+  "tests/test_feature.py::test_non_none_falsy_defaults_are_shown[False-[default: False]]",
+  "tests/test_feature.py::test_non_none_falsy_defaults_are_shown[-[default: ]]",
+  "tests/test_feature.py::test_none_or_absent_default_is_not_shown[None]",
+  "tests/test_feature.py::test_none_or_absent_default_is_not_shown[no-default]",
+  "tests/test_feature.py::test_invocation_values_do_not_replace_configured_default_in_help",
+  "tests/test_feature.py::test_default_alone_does_not_add_argument_help_section",
+  "tests/test_feature.py::test_showing_default_does_not_change_argument_conversion"
+]

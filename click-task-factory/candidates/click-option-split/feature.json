@@ -1,0 +1,10 @@
+{
+  "task_id": "click-option-split",
+  "title": "Delimiter splitting for multiple options",
+  "category": "parsing",
+  "summary": "API: `click.Option(..., multiple=False, split=None)` adds an optional `split` string; `@click.option(..., split=',')` forwards it. Behaviour: when `split` is set and `multiple=True`, each occurrence of the option is split on that delimiter before type conversion, and the pieces are concatenated in command-line order, so `--tag a,b --tag c` yields `['a', 'b', 'c']` with `type=str`. Edge cases: `split` with `multiple=False` raises `TypeError('split requires multiple=True')` at construction; an empty delimiter raises `ValueError('split delimiter must not be empty')`; empty pieces are preserved, so `--tag a,,b` yields `['a', '', 'b']`. Regression risk: options without `split` keep their existing multiple and type-conversion behavior exactly.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

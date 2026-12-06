@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-intrange-floatrange-step"
+    },
+    "trial_name": "click-intrange-floatrange-step__fdo2zDm",
+    "trials_dir": "harbor_out/2026-12-06__10-33-38",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8b6e5b8e-9308-4628-a9f6-92566e81eeb2"
+}

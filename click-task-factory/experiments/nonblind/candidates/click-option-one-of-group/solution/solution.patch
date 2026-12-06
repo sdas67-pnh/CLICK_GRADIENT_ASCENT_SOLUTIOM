@@ -1,0 +1,55 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1393,6 +1393,23 @@
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        one_of_groups: dict[str, list[Option]] = {}
++
++        for param in self.get_params(ctx):
++            if isinstance(param, Option) and param.one_of is not None:
++                one_of_groups.setdefault(param.one_of, []).append(param)
++
++        for options in one_of_groups.values():
++            if not any(
++                (source := ctx.get_parameter_source(option.name)) is not None
++                and source not in (ParameterSource.DEFAULT, ParameterSource.DEFAULT_MAP)
++                for option in options
++            ):
++                spellings = ", ".join(
++                    (option.opts or option.secondary_opts)[0] for option in options
++                )
++                ctx.fail(f"Missing option: one of {spellings} is required.")
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+@@ -2979,6 +2996,7 @@
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    one_of: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,8 +3017,12 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        one_of: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if one_of is not None and (not isinstance(one_of, str) or not one_of):
++            raise TypeError("one_of must be a non-empty string or None")
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3053,6 +3075,7 @@
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.one_of = one_of
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

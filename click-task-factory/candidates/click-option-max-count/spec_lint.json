@@ -1,0 +1,12 @@
+{
+  "task_id": "click-option-max-count",
+  "prompt_version": "v2",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "issues": [],
+  "fact_problems": [],
+  "errors_per_attempt": [
+    []
+  ]
+}

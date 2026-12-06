@@ -1,0 +1,70 @@
+{
+  "task_id": "click-json-type",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "e6478a59988bff24cc6a021dc2630f73995044be7f69e671bb51a8d8ba9fc88a",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_json_public_api_identity_and_name",
+    "test_json_option_decodes_json_object",
+    "test_json_decodes_json_value_kinds",
+    "test_json_converts_string_default",
+    "test_json_leaves_already_decoded_default_unchanged",
+    "test_json_decodes_environment_variable_value",
+    "test_json_accepts_standard_decoder_values_and_duplicate_keys",
+    "test_json_option_help_uses_json_metavar",
+    "test_json_empty_string_error_output",
+    "test_json_whitespace_only_string_is_invalid"
+  ],
+  "fail_to_pass_count": 10,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_json_public_api_identity_and_name",
+      "tests/test_feature.py::test_json_option_decodes_json_object",
+      "tests/test_feature.py::test_json_decodes_json_value_kinds",
+      "tests/test_feature.py::test_json_converts_string_default",
+      "tests/test_feature.py::test_json_leaves_already_decoded_default_unchanged",
+      "tests/test_feature.py::test_json_decodes_environment_variable_value",
+      "tests/test_feature.py::test_json_accepts_standard_decoder_values_and_duplicate_keys",
+      "tests/test_feature.py::test_json_option_help_uses_json_metavar",
+      "tests/test_feature.py::test_json_empty_string_error_output",
+      "tests/test_feature.py::test_json_whitespace_only_string_is_invalid"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_json_public_api_identity_and_name",
+      "tests/test_feature.py::test_json_option_decodes_json_object",
+      "tests/test_feature.py::test_json_decodes_json_value_kinds",
+      "tests/test_feature.py::test_json_converts_string_default",
+      "tests/test_feature.py::test_json_leaves_already_decoded_default_unchanged",
+      "tests/test_feature.py::test_json_decodes_environment_variable_value",
+      "tests/test_feature.py::test_json_accepts_standard_decoder_values_and_duplicate_keys",
+      "tests/test_feature.py::test_json_option_help_uses_json_metavar",
+      "tests/test_feature.py::test_json_empty_string_error_output",
+      "tests/test_feature.py::test_json_whitespace_only_string_is_invalid"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

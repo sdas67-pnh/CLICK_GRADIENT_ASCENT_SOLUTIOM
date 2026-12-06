@@ -1,0 +1,16 @@
+[
+  "tests/test_feature.py::test_int_range_accepts_zero_and_negative_multiples",
+  "tests/test_feature.py::test_int_range_reports_non_multiple_with_exact_cli_error",
+  "tests/test_feature.py::test_int_range_rejects_invalid_step_values",
+  "tests/test_feature.py::test_float_range_accepts_values_within_quotient_tolerance",
+  "tests/test_feature.py::test_float_range_rejects_value_outside_quotient_tolerance",
+  "tests/test_feature.py::test_float_range_rejects_invalid_step_values",
+  "tests/test_feature.py::test_int_range_clamps_before_checking_step",
+  "tests/test_feature.py::test_int_range_checks_step_on_the_clamped_value",
+  "tests/test_feature.py::test_int_range_bound_failure_precedes_step_failure",
+  "tests/test_feature.py::test_int_range_checks_environment_variable_values",
+  "tests/test_feature.py::test_int_range_checks_declared_default_values",
+  "tests/test_feature.py::test_int_range_checks_each_value_of_multiple_option",
+  "tests/test_feature.py::test_float_range_conversion_failure_precedes_step_validation",
+  "tests/test_feature.py::test_float_range_open_bound_clamping_error_precedes_step_validation"
+]

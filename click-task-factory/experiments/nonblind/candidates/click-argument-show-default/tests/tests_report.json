@@ -1,0 +1,67 @@
+{
+  "task_id": "click-argument-show-default",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "f98730f548ef91fae6f10516470d89b3761a2b86f5f0b1842f96ce3d5eee87c4",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_enabled_default_is_appended_to_argument_help",
+    "test_empty_argument_help_displays_default_without_leading_space",
+    "test_context_default_map_value_is_displayed",
+    "test_falsey_defaults_are_displayed_as_strings",
+    "test_callable_default_is_evaluated_again_for_each_help_request",
+    "test_environment_value_does_not_replace_configured_default_in_help",
+    "test_none_default_is_not_displayed",
+    "test_default_without_argument_help_does_not_add_arguments_section",
+    "test_displaying_default_does_not_change_argument_value"
+  ],
+  "fail_to_pass_count": 9,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_enabled_default_is_appended_to_argument_help",
+      "tests/test_feature.py::test_empty_argument_help_displays_default_without_leading_space",
+      "tests/test_feature.py::test_context_default_map_value_is_displayed",
+      "tests/test_feature.py::test_falsey_defaults_are_displayed_as_strings",
+      "tests/test_feature.py::test_callable_default_is_evaluated_again_for_each_help_request",
+      "tests/test_feature.py::test_environment_value_does_not_replace_configured_default_in_help",
+      "tests/test_feature.py::test_none_default_is_not_displayed",
+      "tests/test_feature.py::test_default_without_argument_help_does_not_add_arguments_section",
+      "tests/test_feature.py::test_displaying_default_does_not_change_argument_value"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_enabled_default_is_appended_to_argument_help",
+      "tests/test_feature.py::test_empty_argument_help_displays_default_without_leading_space",
+      "tests/test_feature.py::test_context_default_map_value_is_displayed",
+      "tests/test_feature.py::test_falsey_defaults_are_displayed_as_strings",
+      "tests/test_feature.py::test_callable_default_is_evaluated_again_for_each_help_request",
+      "tests/test_feature.py::test_environment_value_does_not_replace_configured_default_in_help",
+      "tests/test_feature.py::test_none_default_is_not_displayed",
+      "tests/test_feature.py::test_default_without_argument_help_does_not_add_arguments_section",
+      "tests/test_feature.py::test_displaying_default_does_not_change_argument_value"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "click-command-sort-options",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "check": {
+    "applied": true,
+    "apply_errors": [],
+    "examples_total": 1,
+    "examples_failed": [],
+    "suite_ran": true,
+    "suite_ok": true,
+    "suite_summary": "2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.46s"
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "local pre-check only; validity is decided by the Docker nop/oracle run"
+}

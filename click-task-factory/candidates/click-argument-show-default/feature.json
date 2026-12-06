@@ -1,0 +1,10 @@
+{
+  "task_id": "click-argument-show-default",
+  "title": "Argument default in help output",
+  "category": "output_format",
+  "summary": "API: `click.Argument(..., show_default=False)` adds an optional `show_default` flag. Behaviour: when `show_default=True` and the argument has a non-`None` default, its help record appends ` [default: <value>]` to the argument help text; if the argument has no help text, the record is `(<metavar>, '[default: <value>]')`. Edge cases: `show_default=False` or a `None` default leaves the help record unchanged; callable defaults are rendered by calling them through `get_default(ctx)`. Regression risk: existing arguments and help output are unchanged unless `show_default=True` is passed.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

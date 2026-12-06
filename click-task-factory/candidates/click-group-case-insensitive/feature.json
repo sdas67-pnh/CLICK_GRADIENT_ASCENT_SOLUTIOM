@@ -1,0 +1,10 @@
+{
+  "task_id": "click-group-case-insensitive",
+  "title": "Case-insensitive group subcommand lookup",
+  "category": "dispatch",
+  "summary": "API: `click.Group(..., case_sensitive=True)` adds an optional boolean; `case_sensitive=False` enables case-insensitive subcommand lookup. Behaviour: `get_command` first tries an exact name match, then, when case-insensitive lookup is enabled, compares lower-cased names and returns the single matching command. Edge cases: if more than one command matches case-insensitively, it raises `click.UsageError` with message `Ambiguous command '<name>': matches <name1>, <name2>`; unknown names still return `None` and produce the usual `NoSuchCommand`. Regression risk: the default `case_sensitive=True` leaves exact-match dispatch and all existing error messages unchanged.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

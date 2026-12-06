@@ -1,0 +1,312 @@
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": true, "n": 5}}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T11:40:43+00:00", "run_id": "20261204T114043Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T11:40:53+00:00", "run_id": "20261204T114043Z", "event": "quality", "script": "oracle_precheck.py", "candidates": 10, "status": "ok", "exit_code": 0, "seconds": 10.11, "usd": 0.0}
+{"ts": "2026-12-04T11:41:51+00:00", "run_id": "20261204T114043Z", "event": "quality", "script": "flake_check.py", "candidates": 10, "status": "ok", "exit_code": 0, "seconds": 58.68, "usd": 0.0}
+{"ts": "2026-12-04T11:58:02+00:00", "run_id": "20261204T114043Z", "event": "quality", "script": "mutation_check.py", "candidates": 10, "status": "ok", "exit_code": 0, "seconds": 970.51, "usd": 0.0}
+{"ts": "2026-12-04T11:58:02+00:00", "run_id": "20261204T114043Z", "event": "local_results", "status": "ok", "seconds": 0.02, "usd": 0.0}
+{"ts": "2026-12-04T11:58:06+00:00", "run_id": "20261204T114043Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 4.35, "usd": 0.0}
+{"ts": "2026-12-04T11:58:06+00:00", "run_id": "20261204T114043Z", "event": "run_end", "seconds": 1043.7, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": false, "n": 5}}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-04T18:32:37+00:00", "run_id": "20261204T183237Z", "event": "local_results", "status": "ok", "seconds": 0.02, "usd": 0.0}
+{"ts": "2026-12-04T18:32:41+00:00", "run_id": "20261204T183237Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 4.51, "usd": 0.0}
+{"ts": "2026-12-04T18:32:41+00:00", "run_id": "20261204T183237Z", "event": "run_end", "seconds": 4.6, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": true, "n": 5}}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-05T07:48:14+00:00", "run_id": "20261205T074814Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-05T07:48:24+00:00", "run_id": "20261205T074814Z", "event": "quality", "script": "oracle_precheck.py", "candidates": 10, "status": "ok", "exit_code": 0, "seconds": 9.87, "usd": 0.0}
+{"ts": "2026-12-05T07:49:22+00:00", "run_id": "20261205T074814Z", "event": "quality", "script": "flake_check.py", "candidates": 10, "status": "ok", "exit_code": 0, "seconds": 57.56, "usd": 0.0}
+{"ts": "2026-12-05T07:52:40+00:00", "run_id": "20261205T074814Z", "event": "quality", "script": "mutation_check.py", "candidates": 10, "status": "ok", "exit_code": 0, "seconds": 198.74, "usd": 0.0}
+{"ts": "2026-12-05T07:52:40+00:00", "run_id": "20261205T074814Z", "event": "local_results", "status": "ok", "seconds": 0.19, "usd": 0.0}
+{"ts": "2026-12-05T07:52:44+00:00", "run_id": "20261205T074814Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 3.75, "usd": 0.0}
+{"ts": "2026-12-05T07:52:44+00:00", "run_id": "20261205T074814Z", "event": "run_end", "seconds": 270.1, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": false, "n": 5}}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:18:19+00:00", "run_id": "20261206T161819Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:18:20+00:00", "run_id": "20261206T161819Z", "event": "local_results", "status": "ok", "seconds": 0.81, "usd": 0.0}
+{"ts": "2026-12-06T16:18:26+00:00", "run_id": "20261206T161819Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 5.4, "usd": 0.0}
+{"ts": "2026-12-06T16:18:26+00:00", "run_id": "20261206T161819Z", "event": "run_end", "seconds": 6.3, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": false, "n": 5}}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T16:55:25+00:00", "run_id": "20261206T165525Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T16:55:26+00:00", "run_id": "20261206T165525Z", "event": "local_results", "status": "ok", "seconds": 0.64, "usd": 0.0}
+{"ts": "2026-12-06T16:55:35+00:00", "run_id": "20261206T165525Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 8.71, "usd": 0.0}
+{"ts": "2026-12-06T16:55:35+00:00", "run_id": "20261206T165525Z", "event": "run_end", "seconds": 9.4, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": false, "n": 5}}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:01:30+00:00", "run_id": "20261206T170130Z", "event": "local_results", "status": "ok", "seconds": 0.27, "usd": 0.0}
+{"ts": "2026-12-06T17:01:36+00:00", "run_id": "20261206T170130Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 5.84, "usd": 0.0}
+{"ts": "2026-12-06T17:01:36+00:00", "run_id": "20261206T170130Z", "event": "run_end", "seconds": 6.1, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": false, "n": 5}}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:02:21+00:00", "run_id": "20261206T170221Z", "event": "local_results", "status": "ok", "seconds": 0.18, "usd": 0.0}
+{"ts": "2026-12-06T17:02:26+00:00", "run_id": "20261206T170221Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 4.38, "usd": 0.0}
+{"ts": "2026-12-06T17:02:26+00:00", "run_id": "20261206T170221Z", "event": "run_end", "seconds": 4.6, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": false, "n": 5}}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:12:52+00:00", "run_id": "20261206T171252Z", "event": "local_results", "status": "ok", "seconds": 0.34, "usd": 0.0}
+{"ts": "2026-12-06T17:13:00+00:00", "run_id": "20261206T171252Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 8.0, "usd": 0.0}
+{"ts": "2026-12-06T17:13:00+00:00", "run_id": "20261206T171252Z", "event": "run_end", "seconds": 8.4, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "run_start", "args": {"ids": [], "replay": true, "force": false, "quality": false, "n": 5}}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-argument-show-default", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-argument-show-default", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-argument-show-default", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-command-sort-options", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-command-sort-options", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-command-sort-options", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-group-case-insensitive", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-group-default-command", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-group-default-command", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-group-default-command", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-intrange-floatrange-step", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-json-type", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-json-type", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-json-type", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-disjoint-values", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-max-count", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-max-count", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-max-count", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-one-of-group", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-one-of-group", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-one-of-group", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-split", "stage": "spec", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-split", "stage": "solution", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "stage", "task": "click-option-split", "stage": "tests", "status": "kept"}
+{"ts": "2026-12-06T17:29:05+00:00", "run_id": "20261206T172905Z", "event": "local_results", "status": "ok", "seconds": 0.37, "usd": 0.0}
+{"ts": "2026-12-06T17:29:12+00:00", "run_id": "20261206T172905Z", "event": "select", "status": "ok", "selected": ["click-group-default-command", "click-option-disjoint-values", "click-intrange-floatrange-step", "click-argument-show-default", "click-json-type"], "seconds": 6.59, "usd": 0.0}
+{"ts": "2026-12-06T17:29:12+00:00", "run_id": "20261206T172905Z", "event": "run_end", "seconds": 7.0, "usd": 0.0, "cache": {"hits": 0, "misses": 0, "saved_usd": 0.0, "fallbacks": 0, "replay_repair_matches": 0, "retries": 0}, "valid": 10, "candidates": 10}

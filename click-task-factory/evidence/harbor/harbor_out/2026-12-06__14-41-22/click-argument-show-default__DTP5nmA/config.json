@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-argument-show-default"
+    },
+    "trial_name": "click-argument-show-default__DTP5nmA",
+    "trials_dir": "harbor_out/2026-12-06__14-41-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "aee2d74d-fc7f-4435-bf42-cc3643332363"
+}

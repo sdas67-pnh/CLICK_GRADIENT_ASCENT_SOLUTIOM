@@ -1,0 +1,13 @@
+[
+  "tests/test_feature.py::test_option_signature_exposes_one_of_with_none_default",
+  "tests/test_feature.py::test_one_of_rejects_invalid_group_names_with_exact_message",
+  "tests/test_feature.py::test_provided_command_line_option_satisfies_group",
+  "tests/test_feature.py::test_declared_default_and_default_map_do_not_satisfy_group",
+  "tests/test_feature.py::test_environment_variable_satisfies_group",
+  "tests/test_feature.py::test_explicit_empty_string_satisfies_group",
+  "tests/test_feature.py::test_prompted_option_satisfies_group",
+  "tests/test_feature.py::test_non_adjacent_group_members_are_listed_in_declaration_order",
+  "tests/test_feature.py::test_hidden_option_with_expose_value_false_is_still_checked",
+  "tests/test_feature.py::test_single_member_group_is_required",
+  "tests/test_feature.py::test_one_of_does_not_change_help_output"
+]

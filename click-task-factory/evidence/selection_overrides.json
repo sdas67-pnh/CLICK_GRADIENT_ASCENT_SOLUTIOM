@@ -1,0 +1,5 @@
+{
+  "exclude": {
+    "click-group-case-insensitive": "User decision 2026-12-04: leak check YELLOW. Base click already does case-insensitive command lookup via Context token_normalize_func, so judges may not see it as new. group-default-command (GREEN) takes the dispatch slot."
+  }
+}

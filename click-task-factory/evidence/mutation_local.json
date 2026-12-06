@@ -1,0 +1,237 @@
+{
+  "click-json-type": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 12,
+      "executed": 12,
+      "ratio": 1.0,
+      "not_executed": []
+    },
+    "mutation": {
+      "mutants": 6,
+      "killed": 5,
+      "survived": [
+        "src/click/types.py line 527: statement -> pass/None"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.833
+    },
+    "seconds": 5.5,
+    "timeouts": 0
+  },
+  "click-argument-show-default": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 9,
+      "executed": 9,
+      "ratio": 1.0,
+      "not_executed": []
+    },
+    "mutation": {
+      "mutants": 12,
+      "killed": 10,
+      "survived": [
+        "src/click/core.py line 3712: statement -> pass/None",
+        "src/click/core.py line 3719: False -> True"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.833
+    },
+    "seconds": 10.2,
+    "timeouts": 0
+  },
+  "click-command-sort-options": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 6,
+      "executed": 6,
+      "ratio": 1.0,
+      "not_executed": []
+    },
+    "mutation": {
+      "mutants": 9,
+      "killed": 7,
+      "survived": [
+        "src/click/core.py line 1037: statement -> pass/None",
+        "src/click/core.py line 1053: False -> True"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.778
+    },
+    "seconds": 8.5,
+    "timeouts": 0
+  },
+  "click-group-case-insensitive": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 14,
+      "executed": 14,
+      "ratio": 1.0,
+      "not_executed": []
+    },
+    "mutation": {
+      "mutants": 19,
+      "killed": 17,
+      "survived": [
+        "src/click/core.py line 1726: statement -> pass/None",
+        "src/click/core.py line 1988: statement -> pass/None"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.895
+    },
+    "seconds": 16.6,
+    "timeouts": 0
+  },
+  "click-group-default-command": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 15,
+      "executed": 14,
+      "ratio": 0.933,
+      "not_executed": [
+        "src/click/core.py:2014"
+      ]
+    },
+    "mutation": {
+      "mutants": 24,
+      "killed": 21,
+      "survived": [
+        "src/click/core.py line 1728: statement -> pass/None",
+        "src/click/core.py line 2023: And -> Or",
+        "src/click/core.py line 2018: drop `not`"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.875
+    },
+    "seconds": 20.7,
+    "timeouts": 0
+  },
+  "click-intrange-floatrange-step": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 30,
+      "executed": 28,
+      "ratio": 0.933,
+      "not_executed": [
+        "src/click/types.py:686",
+        "src/click/types.py:851"
+      ]
+    },
+    "mutation": {
+      "mutants": 46,
+      "killed": 38,
+      "survived": [
+        "src/click/types.py line 641: statement -> pass/None",
+        "src/click/types.py line 784: False -> True",
+        "src/click/types.py line 851: statement -> pass/None",
+        "src/click/types.py line 686: statement -> pass/None",
+        "src/click/types.py line 687: And -> Or",
+        "src/click/types.py line 686: 1 -> 2",
+        "src/click/types.py line 789: 0 -> 1",
+        "src/click/types.py line 688: 1 -> 2"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.826
+    },
+    "seconds": 33.9,
+    "timeouts": 0
+  },
+  "click-option-disjoint-values": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 36,
+      "executed": 34,
+      "ratio": 0.944,
+      "not_executed": [
+        "src/click/core.py:1396",
+        "src/click/core.py:1419"
+      ]
+    },
+    "mutation": {
+      "mutants": 43,
+      "killed": 39,
+      "survived": [
+        "src/click/core.py line 3052: statement -> pass/None",
+        "src/click/core.py line 1396: statement -> pass/None",
+        "src/click/core.py line 1418: Or -> And",
+        "src/click/core.py line 1395: 1 -> 2"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.907
+    },
+    "seconds": 36.0,
+    "timeouts": 0
+  },
+  "click-option-max-count": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 11,
+      "executed": 10,
+      "ratio": 0.909,
+      "not_executed": [
+        "src/click/core.py:3190"
+      ]
+    },
+    "mutation": {
+      "mutants": 16,
+      "killed": 14,
+      "survived": [
+        "src/click/core.py line 2980: statement -> pass/None",
+        "src/click/core.py line 3193: 0 -> 1"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.875
+    },
+    "seconds": 15.8,
+    "timeouts": 0
+  },
+  "click-option-one-of-group": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 12,
+      "executed": 12,
+      "ratio": 1.0,
+      "not_executed": []
+    },
+    "mutation": {
+      "mutants": 20,
+      "killed": 19,
+      "survived": [
+        "src/click/core.py line 2999: statement -> pass/None"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.95
+    },
+    "seconds": 18.3,
+    "timeouts": 0
+  },
+  "click-option-split": {
+    "baseline_tests_pass": true,
+    "patch_coverage": {
+      "executable_added_lines": 27,
+      "executed": 24,
+      "ratio": 0.889,
+      "not_executed": [
+        "src/click/core.py:2570",
+        "src/click/core.py:2590",
+        "src/click/core.py:3616"
+      ]
+    },
+    "mutation": {
+      "mutants": 36,
+      "killed": 30,
+      "survived": [
+        "src/click/core.py line 3008: statement -> pass/None",
+        "src/click/core.py line 3616: And -> Or",
+        "src/click/core.py line 2590: statement -> pass/None",
+        "src/click/core.py line 3616: IsNot -> Is (#0)",
+        "src/click/core.py line 3616: Or -> And",
+        "src/click/core.py line 3616: IsNot -> Is (#0)"
+      ],
+      "invalid_skipped": 0,
+      "score": 0.833
+    },
+    "seconds": 33.2,
+    "timeouts": 0
+  }
+}

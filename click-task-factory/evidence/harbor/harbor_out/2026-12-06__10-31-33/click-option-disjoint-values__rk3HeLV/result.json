@@ -1,0 +1,120 @@
+{
+    "id": "9b1f11df-883d-43ce-9809-698382c1a3cc",
+    "task_name": "click-task-factory/click-option-disjoint-values",
+    "trial_name": "click-option-disjoint-values__rk3HeLV",
+    "trial_uri": "file:///home/shrey/hbwork/harbor_out/2026-12-06__10-31-33/click-option-disjoint-values__rk3HeLV",
+    "task_id": {
+        "path": "tasks/click-option-disjoint-values"
+    },
+    "source": null,
+    "task_checksum": "1bf1fe9b8d35eb2dda7a138782f24d46e350de9f0d5357d2312e9acdf96600a7",
+    "config": {
+        "task": {
+            "path": "tasks/click-option-disjoint-values",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "click-option-disjoint-values__rk3HeLV",
+        "trials_dir": "harbor_out/2026-12-06__10-31-33",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "9e6df612-2a05-4bce-af34-a27e8f6a60eb",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-06T10:31:35.206084Z",
+    "finished_at": "2026-12-06T10:32:12.095089Z",
+    "environment_setup": {
+        "started_at": "2026-12-06T10:31:35.290930Z",
+        "finished_at": "2026-12-06T10:31:46.725384Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-06T10:31:46.725436Z",
+        "finished_at": "2026-12-06T10:31:46.725497Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-06T10:31:46.725575Z",
+        "finished_at": "2026-12-06T10:31:47.831818Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-06T10:31:48.810948Z",
+        "finished_at": "2026-12-06T10:32:00.722061Z"
+    },
+    "step_results": null
+}

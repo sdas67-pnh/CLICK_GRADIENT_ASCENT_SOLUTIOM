@@ -1,0 +1,45 @@
+{
+  "checked_against": "pallets/click origin/main 08b803cf32ceb2ae6a772c62d5da42757a897d44 (src/click + CHANGES.md) and GitHub issue/PR search (open+closed), 2026-12-04",
+  "candidates": {
+    "click-argument-show-default": {
+      "verdict": "YELLOW",
+      "note": "Not on main (code or CHANGES.md). Issue #1286 'show_default for argument' was closed as completed years ago, but Argument still has no show_default on main. Requested before, never built."
+    },
+    "click-command-sort-options": {
+      "verdict": "GREEN",
+      "note": "Not on main. #3728 (merged) only orders help option NAMES; unrelated."
+    },
+    "click-group-case-insensitive": {
+      "verdict": "YELLOW",
+      "note": "Not on main as an API, but base click already supports case-insensitive command lookup via Context token_normalize_func (e.g. str.lower). The feature is a convenience flag over an existing capability; judges may see it as not new."
+    },
+    "click-group-default-command": {
+      "verdict": "GREEN",
+      "note": "Not on main; no matching PR/issue."
+    },
+    "click-intrange-floatrange-step": {
+      "verdict": "GREEN",
+      "note": "Not on main; no matching PR/issue."
+    },
+    "click-json-type": {
+      "verdict": "GREEN",
+      "note": "Not on main; no matching PR/issue."
+    },
+    "click-option-disjoint-values": {
+      "verdict": "GREEN",
+      "note": "Not on main; 0 search hits."
+    },
+    "click-option-max-count": {
+      "verdict": "GREEN",
+      "note": "Not on main; only hit is closed PR #3659 ('AI junk'), unrelated."
+    },
+    "click-option-one-of-group": {
+      "verdict": "GREEN",
+      "note": "Not on main. Mutually exclusive options were requested many times (#257, #1137, #2252, #2342), all closed without merging."
+    },
+    "click-option-split": {
+      "verdict": "GREEN",
+      "note": "Not on main; 0 search hits."
+    }
+  }
+}

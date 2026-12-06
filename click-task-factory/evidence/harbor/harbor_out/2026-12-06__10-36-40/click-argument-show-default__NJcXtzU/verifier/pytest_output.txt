@@ -1,0 +1,615 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFF............................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+................................................sssssssssssssssssssss... [ 64%]
+...............ss....................................................... [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...................s.................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_argument_help_shows_configured_default __________________
+
+    def test_argument_help_shows_configured_default():
+        @click.command()
+>       @click.argument(
+            "name",
+            default="world",
+            show_default=True,
+            help="Name to greet.",
+        )
+
+tests/test_feature.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a93c23650>
+param_decls = ('name',), required = False, help = 'Name to greet.'
+attrs = {'default': 'world', 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+_________ test_empty_argument_help_shows_default_without_leading_space _________
+
+    def test_empty_argument_help_shows_default_without_leading_space():
+        @click.command()
+>       @click.argument("name", default="guest", show_default=True, help="")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a9a267860>
+param_decls = ('name',), required = False, help = ''
+attrs = {'default': 'guest', 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+______ test_callable_default_is_evaluated_again_for_a_later_help_request _______
+
+    def test_callable_default_is_evaluated_again_for_a_later_help_request():
+        calls = []
+    
+        def default_name():
+            calls.append(len(calls) + 1)
+            return "guest"
+    
+        @click.command()
+>       @click.argument("name", default=default_name, show_default=True, help="Name.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a93c263f0>
+param_decls = ('name',), required = False, help = 'Name.'
+attrs = {'default': <function test_callable_default_is_evaluated_again_for_a_later_help_request.<locals>.default_name at 0x7b3a93aa4a40>, 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+___________________ test_context_default_map_value_is_shown ____________________
+
+    def test_context_default_map_value_is_shown():
+        @click.command()
+>       @click.argument("name", default="declared", show_default=True, help="Name.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a9a269cd0>
+param_decls = ('name',), required = False, help = 'Name.'
+attrs = {'default': 'declared', 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+____________ test_non_none_falsy_defaults_are_shown[0-[default: 0]] ____________
+
+default = 0, expected = '[default: 0]'
+
+    @pytest.mark.parametrize(
+        ("default", "expected"),
+        [
+            (0, "[default: 0]"),
+            (False, "[default: False]"),
+            ("", "[default: ]"),
+        ],
+    )
+    def test_non_none_falsy_defaults_are_shown(default, expected):
+        @click.command()
+>       @click.argument("value", default=default, show_default=True, help="Value.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a93c25d60>
+param_decls = ('value',), required = False, help = 'Value.'
+attrs = {'default': 0, 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+________ test_non_none_falsy_defaults_are_shown[False-[default: False]] ________
+
+default = False, expected = '[default: False]'
+
+    @pytest.mark.parametrize(
+        ("default", "expected"),
+        [
+            (0, "[default: 0]"),
+            (False, "[default: False]"),
+            ("", "[default: ]"),
+        ],
+    )
+    def test_non_none_falsy_defaults_are_shown(default, expected):
+        @click.command()
+>       @click.argument("value", default=default, show_default=True, help="Value.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a93c26a80>
+param_decls = ('value',), required = False, help = 'Value.'
+attrs = {'default': False, 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+_____________ test_non_none_falsy_defaults_are_shown[-[default: ]] _____________
+
+default = '', expected = '[default: ]'
+
+    @pytest.mark.parametrize(
+        ("default", "expected"),
+        [
+            (0, "[default: 0]"),
+            (False, "[default: False]"),
+            ("", "[default: ]"),
+        ],
+    )
+    def test_non_none_falsy_defaults_are_shown(default, expected):
+        @click.command()
+>       @click.argument("value", default=default, show_default=True, help="Value.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a93c27dd0>
+param_decls = ('value',), required = False, help = 'Value.'
+attrs = {'default': '', 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+________________ test_none_or_absent_default_is_not_shown[None] ________________
+
+default = None
+
+    @pytest.mark.parametrize("default", [None, pytest.param("not supplied", id="no-default")])
+    def test_none_or_absent_default_is_not_shown(default):
+        @click.command()
+>       @click.argument(
+            "value",
+            **({"default": default} if default != "not supplied" else {}),
+            required=False,
+            show_default=True,
+            help="Value.",
+        )
+
+tests/test_feature.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a93c230b0>
+param_decls = ('value',), required = False, help = 'Value.'
+attrs = {'default': None, 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+_____________ test_none_or_absent_default_is_not_shown[no-default] _____________
+
+default = 'not supplied'
+
+    @pytest.mark.parametrize("default", [None, pytest.param("not supplied", id="no-default")])
+    def test_none_or_absent_default_is_not_shown(default):
+        @click.command()
+>       @click.argument(
+            "value",
+            **({"default": default} if default != "not supplied" else {}),
+            required=False,
+            show_default=True,
+            help="Value.",
+        )
+
+tests/test_feature.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a9432f5c0>
+param_decls = ('value',), required = False, help = 'Value.'
+attrs = {'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+_______ test_invocation_values_do_not_replace_configured_default_in_help _______
+
+    def test_invocation_values_do_not_replace_configured_default_in_help():
+        @click.command()
+>       @click.argument(
+            "name",
+            default="configured",
+            envvar="NAME",
+            show_default=True,
+            help="Name.",
+        )
+
+tests/test_feature.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a9432ffb0>
+param_decls = ('name',), required = False, help = 'Name.'
+attrs = {'default': 'configured', 'envvar': 'NAME', 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+____________ test_default_alone_does_not_add_argument_help_section _____________
+
+    def test_default_alone_does_not_add_argument_help_section():
+        @click.command()
+>       @click.argument("name", default="world", show_default=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a9432b2c0>
+param_decls = ('name',), required = False, help = None
+attrs = {'default': 'world', 'show_default': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+___________ test_showing_default_does_not_change_argument_conversion ___________
+
+    def test_showing_default_does_not_change_argument_conversion():
+        @click.command()
+>       @click.argument("count", type=click.INT, default=3, show_default=True, help="Count.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7b3a943295e0>
+param_decls = ('count',), required = False, help = 'Count.'
+attrs = {'default': 3, 'show_default': True, 'type': INT}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'show_default'
+
+src/click/core.py:3733: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_argument_help_shows_configured_default - T...
+FAILED tests/test_feature.py::test_empty_argument_help_shows_default_without_leading_space
+FAILED tests/test_feature.py::test_callable_default_is_evaluated_again_for_a_later_help_request
+FAILED tests/test_feature.py::test_context_default_map_value_is_shown - TypeE...
+FAILED tests/test_feature.py::test_non_none_falsy_defaults_are_shown[0-[default: 0]]
+FAILED tests/test_feature.py::test_non_none_falsy_defaults_are_shown[False-[default: False]]
+FAILED tests/test_feature.py::test_non_none_falsy_defaults_are_shown[-[default: ]]
+FAILED tests/test_feature.py::test_none_or_absent_default_is_not_shown[None]
+FAILED tests/test_feature.py::test_none_or_absent_default_is_not_shown[no-default]
+FAILED tests/test_feature.py::test_invocation_values_do_not_replace_configured_default_in_help
+FAILED tests/test_feature.py::test_default_alone_does_not_add_argument_help_section
+FAILED tests/test_feature.py::test_showing_default_does_not_change_argument_conversion
+12 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.08s

@@ -1,0 +1,105 @@
+{
+  "rule": [
+    "valid (Harbor if present, else local checks)",
+    "not excluded by a human decision",
+    "fewest manual fixes",
+    "highest mutation score",
+    "least similar to the others"
+  ],
+  "selected": [
+    "click-group-default-command",
+    "click-option-disjoint-values",
+    "click-intrange-floatrange-step",
+    "click-argument-show-default",
+    "click-json-type"
+  ],
+  "categories": {
+    "click-group-default-command": "dispatch",
+    "click-option-disjoint-values": "cross_param_rule",
+    "click-intrange-floatrange-step": "modify_existing",
+    "click-argument-show-default": "output_format",
+    "click-json-type": "parsing"
+  },
+  "max_pairwise_similarity": 0.14675910056461045,
+  "excluded_by_human": {
+    "click-group-case-insensitive": "User decision 2026-12-04: leak check YELLOW. Base click already does case-insensitive command lookup via Context token_normalize_func, so judges may not see it as new. group-default-command (GREEN) takes the dispatch slot."
+  },
+  "topic_check": {
+    "topic_terms": {
+      "t0": [
+        "option",
+        "value",
+        "multiple",
+        "multiple true",
+        "click"
+      ],
+      "t1": [
+        "group",
+        "selected",
+        "subcommand",
+        "registered",
+        "dispatch"
+      ],
+      "t2": [
+        "record",
+        "section",
+        "help record",
+        "argument help",
+        "help"
+      ],
+      "t3": [
+        "json",
+        "click json",
+        "cli value",
+        "loads",
+        "json loads"
+      ],
+      "t4": [
+        "step",
+        "step validation",
+        "range",
+        "floatrange",
+        "intrange"
+      ]
+    },
+    "assignment": {
+      "click-argument-show-default": "t2",
+      "click-command-sort-options": "t2",
+      "click-group-case-insensitive": "t1",
+      "click-group-default-command": "t1",
+      "click-intrange-floatrange-step": "t4",
+      "click-json-type": "t3",
+      "click-option-disjoint-values": "t0",
+      "click-option-max-count": "t0",
+      "click-option-one-of-group": "t0",
+      "click-option-split": "t0"
+    },
+    "weight": {
+      "click-argument-show-default": 0.945,
+      "click-command-sort-options": 0.986,
+      "click-group-case-insensitive": 1.0,
+      "click-group-default-command": 0.951,
+      "click-intrange-floatrange-step": 1.0,
+      "click-json-type": 1.0,
+      "click-option-disjoint-values": 0.998,
+      "click-option-max-count": 0.833,
+      "click-option-one-of-group": 0.788,
+      "click-option-split": 1.0
+    },
+    "selected_topics": {
+      "click-group-default-command": "t1",
+      "click-option-disjoint-values": "t0",
+      "click-intrange-floatrange-step": "t4",
+      "click-argument-show-default": "t2",
+      "click-json-type": "t3"
+    },
+    "topics_covered": 5,
+    "of": 5
+  },
+  "kmeans_baseline": {
+    "skipped": "k-means baseline off by default; set FACTORY_KMEANS_BASELINE=1 to run it"
+  },
+  "valid_source": [
+    "harbor"
+  ]
+}

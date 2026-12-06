@@ -1,0 +1,76 @@
+{
+  "task_id": "click-intrange-floatrange-step",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "5e8691df8611a9c52f149b8be3883fd4a4251915e1a907a5fe9ef1d08b167dd8",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_int_range_accepts_multiples_and_reports_non_multiple",
+    "test_int_range_accepts_negative_multiples_and_zero",
+    "test_float_range_accepts_decimal_multiples_and_reports_non_multiple",
+    "test_float_range_uses_tolerance_on_the_quotient",
+    "test_float_range_rejects_a_non_finite_quotient",
+    "test_int_range_rejects_invalid_steps",
+    "test_float_range_rejects_invalid_steps",
+    "test_float_range_open_bound_clamping_error_precedes_step_validation",
+    "test_int_range_checks_clamped_values_and_preserves_bound_failures",
+    "test_int_range_checks_declared_defaults",
+    "test_int_range_checks_environment_values",
+    "test_int_range_checks_each_value_for_multiple_options"
+  ],
+  "fail_to_pass_count": 12,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_int_range_accepts_multiples_and_reports_non_multiple",
+      "tests/test_feature.py::test_int_range_accepts_negative_multiples_and_zero",
+      "tests/test_feature.py::test_float_range_accepts_decimal_multiples_and_reports_non_multiple",
+      "tests/test_feature.py::test_float_range_uses_tolerance_on_the_quotient",
+      "tests/test_feature.py::test_float_range_rejects_a_non_finite_quotient",
+      "tests/test_feature.py::test_int_range_rejects_invalid_steps",
+      "tests/test_feature.py::test_float_range_rejects_invalid_steps",
+      "tests/test_feature.py::test_float_range_open_bound_clamping_error_precedes_step_validation",
+      "tests/test_feature.py::test_int_range_checks_clamped_values_and_preserves_bound_failures",
+      "tests/test_feature.py::test_int_range_checks_declared_defaults",
+      "tests/test_feature.py::test_int_range_checks_environment_values",
+      "tests/test_feature.py::test_int_range_checks_each_value_for_multiple_options"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_int_range_accepts_multiples_and_reports_non_multiple",
+      "tests/test_feature.py::test_int_range_accepts_negative_multiples_and_zero",
+      "tests/test_feature.py::test_float_range_accepts_decimal_multiples_and_reports_non_multiple",
+      "tests/test_feature.py::test_float_range_uses_tolerance_on_the_quotient",
+      "tests/test_feature.py::test_float_range_rejects_a_non_finite_quotient",
+      "tests/test_feature.py::test_int_range_rejects_invalid_steps",
+      "tests/test_feature.py::test_float_range_rejects_invalid_steps",
+      "tests/test_feature.py::test_float_range_open_bound_clamping_error_precedes_step_validation",
+      "tests/test_feature.py::test_int_range_checks_clamped_values_and_preserves_bound_failures",
+      "tests/test_feature.py::test_int_range_checks_declared_defaults",
+      "tests/test_feature.py::test_int_range_checks_environment_values",
+      "tests/test_feature.py::test_int_range_checks_each_value_for_multiple_options"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

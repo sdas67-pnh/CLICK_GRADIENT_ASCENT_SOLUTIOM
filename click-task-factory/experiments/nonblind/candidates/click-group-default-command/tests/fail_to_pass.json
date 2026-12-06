@@ -1,0 +1,9 @@
+[
+  "tests/test_feature.py::test_group_decorator_dispatches_default_command",
+  "tests/test_feature.py::test_group_class_dispatches_default_with_invoke_without_command",
+  "tests/test_feature.py::test_default_sets_invoked_subcommand_and_preserves_callback_order",
+  "tests/test_feature.py::test_explicit_command_and_unknown_command_do_not_fall_back_to_default",
+  "tests/test_feature.py::test_unregistered_default_raises_no_such_command",
+  "tests/test_feature.py::test_explicit_no_args_is_help_takes_precedence_over_default",
+  "tests/test_feature.py::test_help_option_is_parsed_before_default_dispatch"
+]

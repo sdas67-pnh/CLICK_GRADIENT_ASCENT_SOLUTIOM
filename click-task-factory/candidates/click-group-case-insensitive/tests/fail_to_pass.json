@@ -1,0 +1,10 @@
+[
+  "tests/test_feature.py::test_group_case_sensitive_defaults_to_true",
+  "tests/test_feature.py::test_case_insensitive_lookup_dispatches_unique_mixed_case_name",
+  "tests/test_feature.py::test_exact_registered_name_wins_over_case_insensitive_matches",
+  "tests/test_feature.py::test_ambiguous_case_insensitive_lookup_reports_names_in_registration_order",
+  "tests/test_feature.py::test_unknown_name_keeps_existing_no_such_command_error",
+  "tests/test_feature.py::test_case_sensitive_true_requires_exact_registered_name",
+  "tests/test_feature.py::test_case_sensitive_must_be_a_bool",
+  "tests/test_feature.py::test_help_displays_registered_command_names_unchanged"
+]

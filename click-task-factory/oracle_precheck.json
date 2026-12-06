@@ -1,0 +1,62 @@
+{
+  "click-argument-show-default": {
+    "status": "OK",
+    "f2p_passing": "12/12",
+    "failed": {},
+    "tail": ""
+  },
+  "click-command-sort-options": {
+    "status": "OK",
+    "f2p_passing": "6/6",
+    "failed": {},
+    "tail": ""
+  },
+  "click-group-case-insensitive": {
+    "status": "OK",
+    "f2p_passing": "8/8",
+    "failed": {},
+    "tail": ""
+  },
+  "click-group-default-command": {
+    "status": "OK",
+    "f2p_passing": "15/15",
+    "failed": {},
+    "tail": ""
+  },
+  "click-intrange-floatrange-step": {
+    "status": "OK",
+    "f2p_passing": "12/12",
+    "failed": {},
+    "tail": ""
+  },
+  "click-json-type": {
+    "status": "OK",
+    "f2p_passing": "10/10",
+    "failed": {},
+    "tail": ""
+  },
+  "click-option-disjoint-values": {
+    "status": "OK",
+    "f2p_passing": "12/12",
+    "failed": {},
+    "tail": ""
+  },
+  "click-option-max-count": {
+    "status": "OK",
+    "f2p_passing": "12/12",
+    "failed": {},
+    "tail": ""
+  },
+  "click-option-one-of-group": {
+    "status": "OK",
+    "f2p_passing": "11/11",
+    "failed": {},
+    "tail": ""
+  },
+  "click-option-split": {
+    "status": "OK",
+    "f2p_passing": "10/10",
+    "failed": {},
+    "tail": ""
+  }
+}

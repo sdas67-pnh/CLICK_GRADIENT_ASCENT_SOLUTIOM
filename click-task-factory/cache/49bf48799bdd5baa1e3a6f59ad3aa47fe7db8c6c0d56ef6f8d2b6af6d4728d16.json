@@ -1,0 +1,16 @@
+{
+  "model": "perplexity/deepseek-v4.1-flash",
+  "stage": "smoke",
+  "system": "",
+  "prompt": "Reply with exactly the word OK.",
+  "temperature": 0.0,
+  "max_tokens": 1000,
+  "text": "OK",
+  "usage": {
+    "tokens_in": 37,
+    "tokens_out": 13,
+    "tokens_cached": 0,
+    "usd": 0.0
+  },
+  "created": "2026-12-01T13:27:19+00:00"
+}

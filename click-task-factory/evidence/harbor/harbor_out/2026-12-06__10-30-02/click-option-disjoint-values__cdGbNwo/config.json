@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-option-disjoint-values"
+    },
+    "trial_name": "click-option-disjoint-values__cdGbNwo",
+    "trials_dir": "harbor_out/2026-12-06__10-30-02",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4f25cc39-e1c8-423b-8d1e-d948e8012a1a"
+}

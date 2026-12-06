@@ -1,0 +1,75 @@
+{
+  "task_id": "click-option-max-count",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "c03f146ec8327fa1f5db7d50d68fe7a2b3e15dc3bdb63f1f635dc3705024ea32",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_option_signature_exposes_max_count_with_none_default",
+    "test_count_at_maximum_and_omitted_count_are_accepted",
+    "test_count_above_maximum_has_exact_error_output",
+    "test_environment_variable_count_is_checked_against_maximum",
+    "test_explicit_default_count_is_checked_against_maximum",
+    "test_max_count_requires_count_option",
+    "test_max_count_must_be_a_positive_non_boolean_integer",
+    "test_invalid_max_count_validation_precedes_count_requirement",
+    "test_help_bypasses_count_limit_and_does_not_display_maximum"
+  ],
+  "fail_to_pass_count": 13,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_option_signature_exposes_max_count_with_none_default",
+      "tests/test_feature.py::test_count_at_maximum_and_omitted_count_are_accepted",
+      "tests/test_feature.py::test_count_above_maximum_has_exact_error_output",
+      "tests/test_feature.py::test_environment_variable_count_is_checked_against_maximum",
+      "tests/test_feature.py::test_explicit_default_count_is_checked_against_maximum",
+      "tests/test_feature.py::test_max_count_requires_count_option",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[0]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[-1]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[1.5]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[True]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[False]",
+      "tests/test_feature.py::test_invalid_max_count_validation_precedes_count_requirement",
+      "tests/test_feature.py::test_help_bypasses_count_limit_and_does_not_display_maximum"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_option_signature_exposes_max_count_with_none_default",
+      "tests/test_feature.py::test_count_at_maximum_and_omitted_count_are_accepted",
+      "tests/test_feature.py::test_count_above_maximum_has_exact_error_output",
+      "tests/test_feature.py::test_environment_variable_count_is_checked_against_maximum",
+      "tests/test_feature.py::test_explicit_default_count_is_checked_against_maximum",
+      "tests/test_feature.py::test_max_count_requires_count_option",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[0]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[-1]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[1.5]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[True]",
+      "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[False]",
+      "tests/test_feature.py::test_invalid_max_count_validation_precedes_count_requirement",
+      "tests/test_feature.py::test_help_bypasses_count_limit_and_does_not_display_maximum"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

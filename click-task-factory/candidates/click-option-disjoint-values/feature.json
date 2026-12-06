@@ -1,0 +1,10 @@
+{
+  "task_id": "click-option-disjoint-values",
+  "title": "Option disjoint_with value overlap",
+  "category": "cross_param_rule",
+  "summary": "API: add `disjoint_with: str | None = None` to `click.Option.__init__` and accept it through `click.option(..., disjoint_with='exclude')`; the referenced name must be another `multiple=True` option. Behaviour: after parsing, if both this option and the referenced option have values, `Command.parse_args` computes their intersection and raises `BadParameter(param=self, ctx=ctx)` when non-empty, with message `value 'a' also appears in '--exclude'` for one overlap or `values 'a', 'b' also appear in '--exclude'` for several, listing overlaps in the order they first appear in this option's values. Edge cases: no error if either side is empty; the referenced option missing or not `multiple=True` raises `TypeError` during parsing; `disjoint_with` on a non-multiple option raises `TypeError` at construction; values are compared after type conversion. Regression risk: multiple options without `disjoint_with` are unaffected, and existing parsing, help output, and error formatting are unchanged.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "single:gpt-6-luna",
+    "reader_model": null,
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "",
+    "words": 514,
+    "calls": 1,
+    "tokens_out": 3933,
+    "usd": 0.001353,
+    "error": ""
+  },
+  {
+    "name": "read:gpt-6-luna->write:gpt-6-luna",
+    "reader_model": "openai/gpt-6-luna",
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "- `sort_options` is not part of the shown current `Command` API; `Group` passes `**kwargs` to `Command`, but the current constructor has no such parameter.\n- Current formatting does not sort records; it preserves `get_params(ctx)` iteration order for included records.\n- Automatic `--help` participation in sorting is not shown.",
+    "words": 506,
+    "calls": 2,
+    "tokens_out": 5377,
+    "usd": 0.001862,
+    "error": ""
+  }
+]

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-group-default-command"
+    },
+    "trial_name": "click-group-default-command__H5HUhb2",
+    "trials_dir": "harbor_out/2026-12-06__10-29-21",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2f855910-e384-4244-80b6-9f49bcb9ef67"
+}

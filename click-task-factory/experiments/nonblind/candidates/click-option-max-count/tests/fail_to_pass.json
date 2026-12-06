@@ -1,0 +1,17 @@
+[
+  "tests/test_feature.py::test_count_at_maximum_is_accepted",
+  "tests/test_feature.py::test_count_above_maximum_reports_exact_error",
+  "tests/test_feature.py::test_max_count_is_rejected_for_non_count_option",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[0]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[-1]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[1.5]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[True]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[False]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[3]",
+  "tests/test_feature.py::test_invalid_max_count_validation_precedes_count_requirement",
+  "tests/test_feature.py::test_environment_variable_count_is_limited",
+  "tests/test_feature.py::test_explicit_default_count_is_limited",
+  "tests/test_feature.py::test_unsupplied_count_defaults_to_zero_with_maximum",
+  "tests/test_feature.py::test_count_does_not_accumulate_across_invocations",
+  "tests/test_feature.py::test_help_is_unchanged_and_takes_precedence_over_limit_validation"
+]

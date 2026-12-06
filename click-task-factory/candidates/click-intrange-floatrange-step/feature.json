@@ -1,0 +1,10 @@
+{
+  "task_id": "click-intrange-floatrange-step",
+  "title": "IntRange and FloatRange step validation",
+  "category": "modify_existing",
+  "summary": "API: add `step=None` to `click.IntRange(min=None, max=None, min_open=False, max_open=False, clamp=False, step=None)` and `click.FloatRange(min=None, max=None, min_open=False, max_open=False, clamp=False, step=None)`. Behaviour: after the existing min/max checks, a non-None step requires the converted value to be a multiple of step; `IntRange` uses `value % step == 0`, `FloatRange` uses `math.isclose(value / step, round(value / step), rel_tol=0, abs_tol=1e-9)`, and a failure raises `BadParameter` via `self.fail` with message `7 is not a multiple of 5` (or `0.3 is not a multiple of 0.1`). Edge cases: `step` must be a positive number of the range's type or `TypeError` is raised at construction; min/max errors keep precedence; `step=None` leaves the type exactly as before. Regression risk: existing `IntRange` and `FloatRange` instances without `step` are unchanged, including their error messages and clamping behaviour.",
+  "files_touched": [
+    "src/click/types.py"
+  ],
+  "prompt_version": "v1"
+}

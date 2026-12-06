@@ -1,0 +1,13 @@
+[
+  "tests/test_feature.py::test_invalid_one_of_value_raises_exact_type_error[]",
+  "tests/test_feature.py::test_invalid_one_of_value_raises_exact_type_error[42]",
+  "tests/test_feature.py::test_missing_group_member_reports_exact_usage_error",
+  "tests/test_feature.py::test_command_line_option_satisfies_group",
+  "tests/test_feature.py::test_declared_default_does_not_satisfy_group",
+  "tests/test_feature.py::test_default_map_value_does_not_satisfy_group",
+  "tests/test_feature.py::test_environment_variable_satisfies_group",
+  "tests/test_feature.py::test_explicit_empty_string_satisfies_group",
+  "tests/test_feature.py::test_nonadjacent_group_members_are_checked_in_first_declaration_order",
+  "tests/test_feature.py::test_group_names_are_case_sensitive",
+  "tests/test_feature.py::test_help_exits_without_enforcing_group_requirement"
+]

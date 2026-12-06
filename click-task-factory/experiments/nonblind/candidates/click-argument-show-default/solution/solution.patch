@@ -1,0 +1,43 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3709,12 +3709,14 @@
+     """
+ 
+     param_type_name = "argument"
++    show_default: bool
+ 
+     def __init__(
+         self,
+         param_decls: cabc.Sequence[str],
+         required: bool | None = None,
+         help: str | None = None,
++        show_default: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         # Auto-detect the requirement status of the argument if not explicitly set.
+@@ -3731,6 +3733,7 @@
+             raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+ 
+         super().__init__(param_decls, required=required, help=help, **attrs)
++        self.show_default = show_default
+ 
+     @property
+     def human_readable_name(self) -> str:
+@@ -3790,7 +3793,16 @@
+             Always returns a tuple. It used to return ``None`` when ``help`` was
+             not set.
+         """
+-        return self.make_metavar(ctx), self.help or ""
++        help = self.help or ""
++
++        if self.show_default:
++            default_value = self.get_default(ctx)
++
++            if default_value is not None and default_value is not UNSET:
++                default_text = f"[default: {default_value}]"
++                help = f"{help} {default_text}" if help else default_text
++
++        return self.make_metavar(ctx), help
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         if ctx is not None:

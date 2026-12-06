@@ -1,0 +1,29 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 15,
+    "passed": 0,
+    "failed": [
+      "tests/test_feature.py::test_default_command_runs_when_no_subcommand_is_supplied",
+      "tests/test_feature.py::test_explicit_subcommand_takes_precedence_over_default",
+      "tests/test_feature.py::test_unknown_explicit_subcommand_does_not_fall_back_to_default",
+      "tests/test_feature.py::test_default_sets_invoked_subcommand_and_preserves_callback_order",
+      "tests/test_feature.py::test_unregistered_default_shows_the_no_such_command_error",
+      "tests/test_feature.py::test_no_args_is_help_true_takes_precedence_over_default",
+      "tests/test_feature.py::test_help_option_displays_help_instead_of_running_default",
+      "tests/test_feature.py::test_group_options_are_parsed_before_default_dispatch",
+      "tests/test_feature.py::test_chained_group_uses_default_as_its_command",
+      "tests/test_feature.py::test_default_command_appears_once_in_normal_command_help",
+      "tests/test_feature.py::test_default_overrides_invoke_without_command_no_args_is_help_default",
+      "tests/test_feature.py::test_explicit_no_args_is_help_false_selects_default",
+      "tests/test_feature.py::test_default_command_none_keeps_no_args_help",
+      "tests/test_feature.py::test_default_command_none_with_invoke_without_command_runs_only_group",
+      "tests/test_feature.py::test_default_command_none_explicit_subcommand_runs"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": [],
+    "failed_count": 0
+  }
+}

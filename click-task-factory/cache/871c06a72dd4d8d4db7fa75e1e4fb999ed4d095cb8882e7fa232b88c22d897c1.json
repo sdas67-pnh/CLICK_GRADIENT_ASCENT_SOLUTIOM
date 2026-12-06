@@ -1,0 +1,16 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "stage": "probe",
+  "system": "",
+  "prompt": "Reply with the single word OK. (google/gemini-3.8-flash probe 1796454046)",
+  "temperature": 0.0,
+  "max_tokens": 200,
+  "text": "OK",
+  "usage": {
+    "tokens_in": 31,
+    "tokens_out": 116,
+    "tokens_cached": 0,
+    "usd": 0.00045825
+  },
+  "created": "2026-12-05T07:00:51+00:00"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "single:gpt-6-luna",
+    "reader_model": null,
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 1,
+    "corrections": "",
+    "words": 856,
+    "calls": 1,
+    "tokens_out": 5917,
+    "usd": 0.001855,
+    "error": ""
+  },
+  {
+    "name": "read:gpt-6-luna->write:gpt-6-luna",
+    "reader_model": "openai/gpt-6-luna",
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 1,
+    "corrections": "- `disjoint_with` is not in the shown `Option.__init__` signature; the shown `option` decorator forwards attributes but does not itself define or validate them.\n- The source does not show referenced-option checks, overlap checks, or their construction/parsing-time exceptions. The proposed overlap messages are not existing behavior. If passed as a `BadParameter` message for `--exclude`, the displayed lines would be `Error: Invalid value for '--exclude': value 'a' also appears in '--exclude'` and `Error: Invalid value for '--exclude': values 'a', 'b' also appear in '--exclude'`.",
+    "words": 873,
+    "calls": 2,
+    "tokens_out": 7058,
+    "usd": 0.002375,
+    "error": ""
+  }
+]

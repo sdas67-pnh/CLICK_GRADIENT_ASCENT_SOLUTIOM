@@ -1,0 +1,10 @@
+{
+  "task_id": "click-group-default-command",
+  "title": "Group default subcommand",
+  "category": "dispatch",
+  "summary": "API: `click.Group(..., default_command=None)` adds an optional `default_command` name; `@click.group(..., default_command='run')` forwards it. Behaviour: when the group is invoked with no subcommand after its own options are parsed, it invokes the named subcommand as if that name had been supplied; when `default_command` is set and `no_args_is_help` is not explicitly given, `no_args_is_help` defaults to `False`. Edge cases: an explicit `no_args_is_help=True` still takes precedence when no arguments are supplied; a missing default command raises the normal `click.NoSuchCommand`; `default_command=None` preserves the old no-argument behavior. Regression risk: groups without `default_command` keep their existing help, error, and subcommand-dispatch behavior exactly.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

@@ -1,0 +1,61 @@
+{
+  "task_id": "click-command-sort-options",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "21d574581a7b8cfa7d6afaaa64a62f689ba29d935434a03fd4fd0b82c7f3c2b7",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_sorted_options_match_documented_help_output",
+    "test_sort_options_false_preserves_declaration_order",
+    "test_sorting_is_case_sensitive",
+    "test_equal_first_option_strings_keep_declaration_order",
+    "test_options_without_help_records_are_omitted_when_sorted",
+    "test_group_sorts_its_options_without_reordering_commands",
+    "test_no_options_section_is_shown_when_no_option_has_a_help_record"
+  ],
+  "fail_to_pass_count": 7,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_sorted_options_match_documented_help_output",
+      "tests/test_feature.py::test_sort_options_false_preserves_declaration_order",
+      "tests/test_feature.py::test_sorting_is_case_sensitive",
+      "tests/test_feature.py::test_equal_first_option_strings_keep_declaration_order",
+      "tests/test_feature.py::test_options_without_help_records_are_omitted_when_sorted",
+      "tests/test_feature.py::test_group_sorts_its_options_without_reordering_commands",
+      "tests/test_feature.py::test_no_options_section_is_shown_when_no_option_has_a_help_record"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_sorted_options_match_documented_help_output",
+      "tests/test_feature.py::test_sort_options_false_preserves_declaration_order",
+      "tests/test_feature.py::test_sorting_is_case_sensitive",
+      "tests/test_feature.py::test_equal_first_option_strings_keep_declaration_order",
+      "tests/test_feature.py::test_options_without_help_records_are_omitted_when_sorted",
+      "tests/test_feature.py::test_group_sorts_its_options_without_reordering_commands",
+      "tests/test_feature.py::test_no_options_section_is_shown_when_no_option_has_a_help_record"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

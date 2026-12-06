@@ -1,0 +1,34 @@
+[
+  {
+    "name": "single:gpt-6-luna",
+    "reader_model": null,
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 1,
+    "corrections": "",
+    "words": 651,
+    "calls": 1,
+    "tokens_out": 3575,
+    "usd": 0.001265,
+    "error": ""
+  },
+  {
+    "name": "read:gpt-6-luna->write:gpt-6-luna",
+    "reader_model": "openai/gpt-6-luna",
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 1,
+    "corrections": "- The existence, exports, constructor, and conversion behavior of `click.JSON` are not shown.\n- The stated JSON edge cases and accepted values are not shown.\n- If `BadParameter(\"Invalid JSON value: ...\")` is raised without a parameter or hint, the displayed line is prefixed by `Error: Invalid value: `; the constructor message itself is not the entire displayed line.",
+    "words": 538,
+    "calls": 2,
+    "tokens_out": 4721,
+    "usd": 0.00165,
+    "error": ""
+  }
+]

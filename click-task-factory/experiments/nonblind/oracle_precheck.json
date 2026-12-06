@@ -1,0 +1,20 @@
+{
+  "click-argument-show-default": {
+    "status": "OK",
+    "f2p_passing": "8/8",
+    "failed": {},
+    "tail": ""
+  },
+  "click-command-sort-options": {
+    "status": "OK",
+    "f2p_passing": "5/5",
+    "failed": {},
+    "tail": ""
+  },
+  "click-intrange-floatrange-step": {
+    "status": "OK",
+    "f2p_passing": "14/14",
+    "failed": {},
+    "tail": ""
+  }
+}

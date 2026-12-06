@@ -1,0 +1,232 @@
+{
+  "click-argument-show-default": {
+    "oracle": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        12,
+        12,
+        12
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-command-sort-options": {
+    "oracle": {
+      "runs": 3,
+      "tests": 6,
+      "flaky": [],
+      "passed_each_run": [
+        6,
+        6,
+        6
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 6,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-group-case-insensitive": {
+    "oracle": {
+      "runs": 3,
+      "tests": 8,
+      "flaky": [],
+      "passed_each_run": [
+        8,
+        8,
+        8
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 8,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-group-default-command": {
+    "oracle": {
+      "runs": 3,
+      "tests": 15,
+      "flaky": [],
+      "passed_each_run": [
+        15,
+        15,
+        15
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 15,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-intrange-floatrange-step": {
+    "oracle": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        12,
+        12,
+        12
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-json-type": {
+    "oracle": {
+      "runs": 3,
+      "tests": 10,
+      "flaky": [],
+      "passed_each_run": [
+        10,
+        10,
+        10
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 10,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-option-disjoint-values": {
+    "oracle": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        12,
+        12,
+        12
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-option-max-count": {
+    "oracle": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        12,
+        12,
+        12
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 12,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-option-one-of-group": {
+    "oracle": {
+      "runs": 3,
+      "tests": 11,
+      "flaky": [],
+      "passed_each_run": [
+        11,
+        11,
+        11
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 11,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  },
+  "click-option-split": {
+    "oracle": {
+      "runs": 3,
+      "tests": 10,
+      "flaky": [],
+      "passed_each_run": [
+        10,
+        10,
+        10
+      ]
+    },
+    "nop": {
+      "runs": 3,
+      "tests": 10,
+      "flaky": [],
+      "passed_each_run": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stable": true
+  }
+}

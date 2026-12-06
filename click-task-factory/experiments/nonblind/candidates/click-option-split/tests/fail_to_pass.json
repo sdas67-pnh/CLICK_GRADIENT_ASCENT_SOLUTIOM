@@ -1,0 +1,15 @@
+[
+  "tests/test_feature.py::test_decorator_splits_and_converts_repeated_values_in_order",
+  "tests/test_feature.py::test_multicharacter_delimiter_preserves_whitespace",
+  "tests/test_feature.py::test_splitting_preserves_empty_pieces_and_empty_values",
+  "tests/test_feature.py::test_environment_variable_value_is_split",
+  "tests/test_feature.py::test_empty_environment_variable_produces_one_empty_piece",
+  "tests/test_feature.py::test_default_multiple_values_are_not_split",
+  "tests/test_feature.py::test_splitting_is_independent_across_invocations",
+  "tests/test_feature.py::test_non_string_split_raises_exact_type_error",
+  "tests/test_feature.py::test_empty_split_raises_exact_value_error",
+  "tests/test_feature.py::test_split_requires_multiple_true",
+  "tests/test_feature.py::test_split_on_flag_requires_a_value_taking_option",
+  "tests/test_feature.py::test_split_on_count_option_requires_a_value_taking_option",
+  "tests/test_feature.py::test_split_validation_checks_type_before_multiple"
+]

@@ -1,0 +1,7 @@
+[
+  "tests/test_feature.py::test_sorted_options_match_documented_help_output",
+  "tests/test_feature.py::test_sort_options_false_preserves_declaration_order",
+  "tests/test_feature.py::test_sorting_is_case_sensitive",
+  "tests/test_feature.py::test_equal_first_option_strings_keep_declaration_order",
+  "tests/test_feature.py::test_group_sorts_its_options_without_reordering_commands"
+]

@@ -1,0 +1,10 @@
+{
+  "task_id": "click-option-max-count",
+  "title": "Option count max_count limit",
+  "category": "modify_existing",
+  "summary": "API: add `max_count: int | None = None` to `click.Option.__init__` and accept it through `click.option('-v', '--verbose', count=True, max_count=3)`. Behaviour: when `count=True`, the option value is the occurrence count, and if `value > max_count` the option raises `BadParameter(param=self, ctx=ctx)` with message `count 4 exceeds maximum 3`; Click formats this as `Error: Invalid value for '-v' / '--verbose': count 4 exceeds maximum 3`. Edge cases: `max_count` requires `count=True` and must be a positive integer, otherwise `TypeError` is raised at construction; an unprovided count option has value 0 and never fails; `max_count=None` leaves existing count behaviour exactly. Regression risk: existing count options without `max_count` are unchanged, and help output, parsing, and default handling are unaffected.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

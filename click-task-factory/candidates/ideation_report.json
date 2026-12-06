@@ -1,0 +1,25 @@
+{
+  "prompt_version": "v1",
+  "model": "perplexity/deepseek-v4.1-flash",
+  "attempts": 1,
+  "written": [
+    "click-option-one-of-group",
+    "click-option-disjoint-values",
+    "click-intrange-floatrange-step",
+    "click-option-max-count"
+  ],
+  "skipped_existing": [],
+  "dropped": [],
+  "per_category": {
+    "parsing": 0,
+    "cross_param_rule": 2,
+    "dispatch": 0,
+    "output_format": 0,
+    "modify_existing": 2
+  },
+  "categories_below_minimum": [
+    "parsing",
+    "dispatch",
+    "output_format"
+  ]
+}

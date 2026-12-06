@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__14-47-41",
+    "jobs_dir": "harbor_out",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-json-type"
+        }
+    ]
+}

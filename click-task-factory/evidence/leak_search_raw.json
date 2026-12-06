@@ -1,0 +1,326 @@
+{
+  "argument-show-default": {
+    "query": "argument show_default",
+    "total": 27,
+    "top": [
+      {
+        "n": 1370,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "click.confirm fails when piping input"
+      },
+      {
+        "n": 1286,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "show_default for argument"
+      },
+      {
+        "n": 1899,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Arguments may break `--help`"
+      },
+      {
+        "n": 3295,
+        "kind": "PR",
+        "state": "closed",
+        "merged": false,
+        "title": "fix: show string show_default value in prompt, not just in help text"
+      },
+      {
+        "n": 640,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Export option arguments to help string for string interpolation"
+      },
+      {
+        "n": 1900,
+        "kind": "PR",
+        "state": "closed",
+        "merged": false,
+        "title": "fix argument parsing when generating help text"
+      }
+    ]
+  },
+  "command-sort-options": {
+    "query": "sort options help",
+    "total": 33,
+    "top": [
+      {
+        "n": 373,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "Equivalent of argparse's add_argument_group, help sections"
+      },
+      {
+        "n": 742,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "Allow for prohibiting the no-blank way of specifying short option with option argument"
+      },
+      {
+        "n": 3728,
+        "kind": "PR",
+        "state": "closed",
+        "merged": true,
+        "title": "Sort help args to make them reproducible"
+      },
+      {
+        "n": 604,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Visually group options in the help printout"
+      },
+      {
+        "n": 1681,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "why are help options not displayed as listed"
+      },
+      {
+        "n": 672,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Feature Request: Specify Ordering of Help Output"
+      }
+    ]
+  },
+  "group-case-insensitive": {
+    "query": "case insensitive command",
+    "total": 11,
+    "top": [
+      {
+        "n": 3895,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "[rejected AI] `Choice.shell_complete` Unicode case-folding mismatch under `case_sensitive=False`"
+      },
+      {
+        "n": 569,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Case Insensitive Choice Type"
+      },
+      {
+        "n": 2127,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "shell_completions install?"
+      },
+      {
+        "n": 887,
+        "kind": "PR",
+        "state": "closed",
+        "merged": true,
+        "title": "Add `case_sensitive=False` as an option to Choice types"
+      },
+      {
+        "n": 1277,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Add coercion/normalization of Choice values"
+      },
+      {
+        "n": 1024,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Options same shorthand letter overlap"
+      }
+    ]
+  },
+  "group-default-command": {
+    "query": "default command group",
+    "total": 211,
+    "top": [
+      {
+        "n": 2801,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "Invoking a command does not fail on missing arguments"
+      },
+      {
+        "n": 1279,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "provide access to a normalized list of args that will result in the same params"
+      },
+      {
+        "n": 3924,
+        "kind": "PR",
+        "state": "open",
+        "merged": false,
+        "title": "Parser rewrite 2"
+      },
+      {
+        "n": 2205,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "rewrite the parser"
+      },
+      {
+        "n": 2881,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "Allow epilog without indentation."
+      },
+      {
+        "n": 2753,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "get_parameter_source does not work with invoke or forward"
+      }
+    ]
+  },
+  "intrange-floatrange-step": {
+    "query": "IntRange step",
+    "total": 1,
+    "top": [
+      {
+        "n": 2084,
+        "kind": "PR",
+        "state": "closed",
+        "merged": true,
+        "title": "count help doesn't show default range type"
+      }
+    ]
+  },
+  "json-type": {
+    "query": "JSON type",
+    "total": 32,
+    "top": [
+      {
+        "n": 2786,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "Multi-value options override the value returned from `callback` when not all specified"
+      },
+      {
+        "n": 2033,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "[Feature] Basic `async` support"
+      },
+      {
+        "n": 473,
+        "kind": "issue",
+        "state": "open",
+        "merged": false,
+        "title": "The leftover arguments are empty in Click 6.0 Context"
+      },
+      {
+        "n": 2063,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Possibility to output tool metadata in JSON"
+      },
+      {
+        "n": 3838,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "[rejected AI] Literal mutable default silently accumulates mutations across CliRunner.invoke() calls with a pass-through ParamType"
+      },
+      {
+        "n": 1984,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "json.decoder.JSONDecodeError when running click.testing.CliRunner"
+      }
+    ]
+  },
+  "option-disjoint-values": {
+    "query": "disjoint",
+    "total": 0,
+    "top": []
+  },
+  "option-max-count": {
+    "query": "count maximum",
+    "total": 1,
+    "top": [
+      {
+        "n": 3659,
+        "kind": "PR",
+        "state": "closed",
+        "merged": false,
+        "title": "AI junk"
+      }
+    ]
+  },
+  "option-one-of-group": {
+    "query": "mutually exclusive options",
+    "total": 10,
+    "top": [
+      {
+        "n": 1137,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Mutually exclusive required options"
+      },
+      {
+        "n": 2342,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Add mutually exclusive and mutually dependent options"
+      },
+      {
+        "n": 2252,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Click Should Support Mutually Exclusive Options"
+      },
+      {
+        "n": 1411,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Allow a type to customize the prompt"
+      },
+      {
+        "n": 257,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Ability to create mutually exclusive option groups."
+      },
+      {
+        "n": 604,
+        "kind": "issue",
+        "state": "closed",
+        "merged": false,
+        "title": "Visually group options in the help printout"
+      }
+    ]
+  },
+  "option-split": {
+    "query": "split multiple delimiter",
+    "total": 0,
+    "top": []
+  }
+}

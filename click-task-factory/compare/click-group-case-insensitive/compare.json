@@ -1,0 +1,34 @@
+[
+  {
+    "name": "single:gpt-6-luna",
+    "reader_model": null,
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "",
+    "words": 589,
+    "calls": 1,
+    "tokens_out": 4299,
+    "usd": 0.001447,
+    "error": ""
+  },
+  {
+    "name": "read:gpt-6-luna->write:gpt-6-luna",
+    "reader_model": "openai/gpt-6-luna",
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "- The proposed `case_sensitive=True` parameter and case-insensitive or ambiguity handling are not present in the shown source. The current lookup is an exact mapping lookup.\n- The excerpt shows that a missing lookup returns `None` and shows `NoSuchCommand`\u2019s default message, but does not show the dispatch path that raises it.",
+    "words": 565,
+    "calls": 2,
+    "tokens_out": 4878,
+    "usd": 0.001736,
+    "error": ""
+  }
+]

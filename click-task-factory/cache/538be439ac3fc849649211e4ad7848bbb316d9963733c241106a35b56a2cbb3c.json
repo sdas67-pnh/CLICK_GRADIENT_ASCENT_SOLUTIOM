@@ -1,0 +1,16 @@
+{
+  "model": "perplexity/deepseek-v4.1-flash",
+  "stage": "probe",
+  "system": "",
+  "prompt": "Reply with the single word OK. (perplexity/deepseek-v4.1-flash probe 1796454053)",
+  "temperature": 0.0,
+  "max_tokens": 200,
+  "text": "OK",
+  "usage": {
+    "tokens_in": 57,
+    "tokens_out": 18,
+    "tokens_cached": 0,
+    "usd": 0.0
+  },
+  "created": "2026-12-05T07:00:53+00:00"
+}

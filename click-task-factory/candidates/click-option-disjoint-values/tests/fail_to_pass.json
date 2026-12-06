@@ -1,0 +1,14 @@
+[
+  "tests/test_feature.py::test_option_requires_multiple_when_disjoint_with_is_set",
+  "tests/test_feature.py::test_option_decorator_requires_multiple_when_disjoint_with_is_set",
+  "tests/test_feature.py::test_missing_reference_raises_type_error_when_parsing",
+  "tests/test_feature.py::test_self_reference_raises_type_error_when_parsing",
+  "tests/test_feature.py::test_reference_to_non_multiple_option_raises_type_error",
+  "tests/test_feature.py::test_single_overlapping_value_has_exact_error_output",
+  "tests/test_feature.py::test_multiple_overlaps_are_distinct_and_follow_declaring_value_order",
+  "tests/test_feature.py::test_overlap_is_checked_after_values_are_converted",
+  "tests/test_feature.py::test_overlapping_values_from_defaults_are_rejected",
+  "tests/test_feature.py::test_overlapping_values_from_environment_are_rejected",
+  "tests/test_feature.py::test_help_skips_reference_validation",
+  "tests/test_feature.py::test_non_overlapping_values_are_accepted"
+]

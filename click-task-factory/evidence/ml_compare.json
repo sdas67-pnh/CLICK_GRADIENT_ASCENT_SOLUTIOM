@@ -1,0 +1,891 @@
+{
+  "candidates": {
+    "argument-show-default": "output_format",
+    "command-sort-options": "output_format",
+    "group-case-insensitive": "dispatch",
+    "group-default-command": "dispatch",
+    "intrange-floatrange-step": "modify_existing",
+    "json-type": "parsing",
+    "option-disjoint-values": "cross_param_rule",
+    "option-max-count": "modify_existing",
+    "option-one-of-group": "cross_param_rule",
+    "option-split": "parsing"
+  },
+  "results": [
+    {
+      "representation": "tfidf_full_spec",
+      "method": "kmeans",
+      "groups_found": 5,
+      "silhouette_cosine": 0.029,
+      "ari_vs_categories": 0.198,
+      "stability_ari": 0.808,
+      "groups": {
+        "g0": {
+          "members": [
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "records",
+            "sort_options",
+            "help records",
+            "alpha",
+            "zulu"
+          ]
+        },
+        "g1": {
+          "members": [
+            "option-disjoint-values",
+            "option-max-count",
+            "option-one-of-group",
+            "option-split"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "option",
+            "value",
+            "multiple",
+            "click",
+            "multiple true"
+          ]
+        },
+        "g2": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "group",
+            "selected",
+            "subcommand",
+            "registered",
+            "default_command"
+          ]
+        },
+        "g3": {
+          "members": [
+            "intrange-floatrange-step",
+            "json-type"
+          ],
+          "categories": [
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "step",
+            "value",
+            "type click",
+            "click json"
+          ]
+        },
+        "g4": {
+          "members": [
+            "argument-show-default"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "greet",
+            "effective",
+            "effective default",
+            "show_default true",
+            "argument default"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_full_spec",
+      "method": "agglomerative",
+      "groups_found": 5,
+      "silhouette_cosine": 0.028,
+      "ari_vs_categories": 0.262,
+      "stability_ari": 0.859,
+      "groups": {
+        "g0": {
+          "members": [
+            "intrange-floatrange-step",
+            "option-disjoint-values",
+            "option-max-count",
+            "option-one-of-group",
+            "option-split"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "option",
+            "value",
+            "multiple",
+            "count",
+            "click"
+          ]
+        },
+        "g1": {
+          "members": [
+            "json-type"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "click json",
+            "cli value",
+            "loads",
+            "json loads"
+          ]
+        },
+        "g2": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "group",
+            "selected",
+            "subcommand",
+            "registered",
+            "default_command"
+          ]
+        },
+        "g3": {
+          "members": [
+            "argument-show-default"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "greet",
+            "effective",
+            "effective default",
+            "show_default true",
+            "argument default"
+          ]
+        },
+        "g4": {
+          "members": [
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "records",
+            "sort_options",
+            "help records",
+            "alpha",
+            "zulu"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_full_spec",
+      "method": "spectral",
+      "groups_found": 5,
+      "silhouette_cosine": 0.023,
+      "ari_vs_categories": 0.69,
+      "stability_ari": 0.798,
+      "groups": {
+        "g0": {
+          "members": [
+            "json-type"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "click json",
+            "cli value",
+            "loads",
+            "json loads"
+          ]
+        },
+        "g1": {
+          "members": [
+            "option-disjoint-values",
+            "option-one-of-group"
+          ],
+          "categories": [
+            "cross_param_rule"
+          ],
+          "top_terms": [
+            "option",
+            "exclude",
+            "one_of",
+            "include",
+            "disjoint_with"
+          ]
+        },
+        "g2": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "group",
+            "selected",
+            "subcommand",
+            "registered",
+            "default_command"
+          ]
+        },
+        "g3": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "help record",
+            "argument help",
+            "help"
+          ]
+        },
+        "g4": {
+          "members": [
+            "intrange-floatrange-step",
+            "option-max-count",
+            "option-split"
+          ],
+          "categories": [
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "count",
+            "value",
+            "option",
+            "multiple",
+            "positive"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_full_spec",
+      "method": "hdbscan",
+      "groups_found": 3,
+      "silhouette_cosine": 0.058,
+      "ari_vs_categories": 0.341,
+      "stability_ari": 0.967,
+      "groups": {
+        "g0": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "help record",
+            "argument help",
+            "help"
+          ]
+        },
+        "g1": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "group",
+            "selected",
+            "subcommand",
+            "registered",
+            "default_command"
+          ]
+        },
+        "g2": {
+          "members": [
+            "intrange-floatrange-step",
+            "json-type",
+            "option-disjoint-values",
+            "option-max-count",
+            "option-one-of-group",
+            "option-split"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "value",
+            "option",
+            "click",
+            "cli",
+            "multiple"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_full_spec",
+      "method": "nmf",
+      "groups_found": 5,
+      "silhouette_cosine": 0.034,
+      "ari_vs_categories": 0.376,
+      "stability_ari": 1.0,
+      "groups": {
+        "g0": {
+          "members": [
+            "option-disjoint-values",
+            "option-max-count",
+            "option-one-of-group",
+            "option-split"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "option",
+            "value",
+            "multiple",
+            "click",
+            "multiple true"
+          ]
+        },
+        "g1": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "group",
+            "selected",
+            "subcommand",
+            "registered",
+            "default_command"
+          ]
+        },
+        "g2": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "help record",
+            "argument help",
+            "help"
+          ]
+        },
+        "g3": {
+          "members": [
+            "json-type"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "click json",
+            "cli value",
+            "loads",
+            "json loads"
+          ]
+        },
+        "g4": {
+          "members": [
+            "intrange-floatrange-step"
+          ],
+          "categories": [
+            "modify_existing"
+          ],
+          "top_terms": [
+            "step",
+            "step validation",
+            "floatrange",
+            "range",
+            "intrange"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_behaviour_focused",
+      "method": "kmeans",
+      "groups_found": 5,
+      "silhouette_cosine": 0.051,
+      "ari_vs_categories": 0.483,
+      "stability_ari": 1.0,
+      "groups": {
+        "g0": {
+          "members": [
+            "option-max-count",
+            "option-split"
+          ],
+          "categories": [
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "option",
+            "max_count",
+            "limit",
+            "count",
+            "pieces"
+          ]
+        },
+        "g1": {
+          "members": [
+            "intrange-floatrange-step",
+            "option-disjoint-values",
+            "option-one-of-group"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing"
+          ],
+          "top_terms": [
+            "option",
+            "step",
+            "multiple",
+            "validation",
+            "parameter"
+          ]
+        },
+        "g2": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "selected",
+            "group",
+            "registered",
+            "subcommand",
+            "case_sensitive"
+          ]
+        },
+        "g3": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "argument",
+            "records",
+            "show_default"
+          ]
+        },
+        "g4": {
+          "members": [
+            "json-type"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "loads",
+            "decoder",
+            "python",
+            "decoded"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_behaviour_focused",
+      "method": "agglomerative",
+      "groups_found": 5,
+      "silhouette_cosine": 0.05,
+      "ari_vs_categories": 0.554,
+      "stability_ari": 0.875,
+      "groups": {
+        "g0": {
+          "members": [
+            "intrange-floatrange-step",
+            "option-disjoint-values",
+            "option-max-count",
+            "option-one-of-group"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing"
+          ],
+          "top_terms": [
+            "option",
+            "validation",
+            "multiple",
+            "checked",
+            "step"
+          ]
+        },
+        "g1": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "selected",
+            "group",
+            "registered",
+            "subcommand",
+            "case_sensitive"
+          ]
+        },
+        "g2": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "argument",
+            "records",
+            "show_default"
+          ]
+        },
+        "g3": {
+          "members": [
+            "json-type"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "loads",
+            "decoder",
+            "python",
+            "decoded"
+          ]
+        },
+        "g4": {
+          "members": [
+            "option-split"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "pieces",
+            "splitting",
+            "piece",
+            "split",
+            "splits"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_behaviour_focused",
+      "method": "spectral",
+      "groups_found": 5,
+      "silhouette_cosine": 0.051,
+      "ari_vs_categories": 0.483,
+      "stability_ari": 0.806,
+      "groups": {
+        "g0": {
+          "members": [
+            "json-type"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "loads",
+            "decoder",
+            "python",
+            "decoded"
+          ]
+        },
+        "g1": {
+          "members": [
+            "option-max-count",
+            "option-split"
+          ],
+          "categories": [
+            "modify_existing",
+            "parsing"
+          ],
+          "top_terms": [
+            "option",
+            "max_count",
+            "limit",
+            "count",
+            "pieces"
+          ]
+        },
+        "g2": {
+          "members": [
+            "intrange-floatrange-step",
+            "option-disjoint-values",
+            "option-one-of-group"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing"
+          ],
+          "top_terms": [
+            "option",
+            "step",
+            "multiple",
+            "validation",
+            "parameter"
+          ]
+        },
+        "g3": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "selected",
+            "group",
+            "registered",
+            "subcommand",
+            "case_sensitive"
+          ]
+        },
+        "g4": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "argument",
+            "records",
+            "show_default"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_behaviour_focused",
+      "method": "hdbscan",
+      "groups_found": 3,
+      "silhouette_cosine": 0.046,
+      "ari_vs_categories": 0.667,
+      "stability_ari": 0.772,
+      "groups": {
+        "noise": {
+          "members": [
+            "json-type",
+            "option-split"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "pieces",
+            "loads",
+            "split",
+            "piece"
+          ]
+        },
+        "g0": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "argument",
+            "records",
+            "show_default"
+          ]
+        },
+        "g1": {
+          "members": [
+            "intrange-floatrange-step",
+            "option-disjoint-values",
+            "option-max-count",
+            "option-one-of-group"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing"
+          ],
+          "top_terms": [
+            "option",
+            "validation",
+            "multiple",
+            "checked",
+            "step"
+          ]
+        },
+        "g2": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "selected",
+            "group",
+            "registered",
+            "subcommand",
+            "case_sensitive"
+          ]
+        }
+      }
+    },
+    {
+      "representation": "tfidf_behaviour_focused",
+      "method": "nmf",
+      "groups_found": 5,
+      "silhouette_cosine": 0.05,
+      "ari_vs_categories": 0.554,
+      "stability_ari": 1.0,
+      "groups": {
+        "g0": {
+          "members": [
+            "intrange-floatrange-step",
+            "option-disjoint-values",
+            "option-max-count",
+            "option-one-of-group"
+          ],
+          "categories": [
+            "cross_param_rule",
+            "modify_existing"
+          ],
+          "top_terms": [
+            "option",
+            "validation",
+            "multiple",
+            "checked",
+            "step"
+          ]
+        },
+        "g1": {
+          "members": [
+            "group-case-insensitive",
+            "group-default-command"
+          ],
+          "categories": [
+            "dispatch"
+          ],
+          "top_terms": [
+            "selected",
+            "group",
+            "registered",
+            "subcommand",
+            "case_sensitive"
+          ]
+        },
+        "g2": {
+          "members": [
+            "argument-show-default",
+            "command-sort-options"
+          ],
+          "categories": [
+            "output_format"
+          ],
+          "top_terms": [
+            "record",
+            "section",
+            "argument",
+            "records",
+            "show_default"
+          ]
+        },
+        "g3": {
+          "members": [
+            "json-type"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "json",
+            "loads",
+            "decoder",
+            "python",
+            "decoded"
+          ]
+        },
+        "g4": {
+          "members": [
+            "option-split"
+          ],
+          "categories": [
+            "parsing"
+          ],
+          "top_terms": [
+            "pieces",
+            "splitting",
+            "piece",
+            "split",
+            "splits"
+          ]
+        }
+      }
+    }
+  ]
+}

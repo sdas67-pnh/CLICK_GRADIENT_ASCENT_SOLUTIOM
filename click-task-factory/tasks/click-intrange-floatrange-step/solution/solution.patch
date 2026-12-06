@@ -1,0 +1,139 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -638,6 +638,7 @@
+     min_open: bool
+     max_open: bool
+     clamp: bool
++    step: _FloatValueT_co | None
+ 
+     def __init__(
+         self,
+@@ -646,12 +647,14 @@
+         min_open: bool = False,
+         max_open: bool = False,
+         clamp: bool = False,
++        step: _FloatValueT_co | None = None,
+     ) -> None:
+         self.min = min
+         self.max = max
+         self.min_open = min_open
+         self.max_open = max_open
+         self.clamp = clamp
++        self.step = step
+ 
+     def to_info_dict(self) -> NumberRangeInfoDict[_FloatValueT_co]:
+         return {
+@@ -680,12 +683,11 @@
+ 
+         if self.clamp:
+             if min is not None and lt_min:
+-                return self._clamp(min, 1, self.min_open)
+-
+-            if max is not None and gt_max:
+-                return self._clamp(max, -1, self.max_open)
+-
+-        if lt_min or gt_max:
++                rv = self._clamp(min, 1, self.min_open)
++            elif max is not None and gt_max:
++                rv = self._clamp(max, -1, self.max_open)
++
++        if (lt_min or gt_max) and not self.clamp:
+             self.fail(
+                 _("{value} is not in the range {range}.").format(
+                     value=rv, range=self._describe_range()
+@@ -694,7 +696,24 @@
+                 ctx,
+             )
+ 
++        step = self.step
++        if step is not None and not self._is_multiple(rv, step):
++            self.fail(
++                _("{value} is not a multiple of {step}").format(
++                    value=rv, step=step
++                ),
++                param,
++                ctx,
++            )
++
+         return rv
++
++    def _is_multiple(
++        self: _NumberRangeBase[t.Any, _FloatValueT],
++        value: _FloatValueT,
++        step: _FloatValueT,
++    ) -> bool:
++        return value % step == 0
+ 
+     @abc.abstractmethod
+     def _clamp(
+@@ -758,6 +777,27 @@
+ 
+     name = "integer range"
+ 
++    def __init__(
++        self,
++        min: int | None = None,
++        max: int | None = None,
++        min_open: bool = False,
++        max_open: bool = False,
++        clamp: bool = False,
++        step: int | None = None,
++    ) -> None:
++        if step is not None and (type(step) is not int or step <= 0):
++            raise TypeError("step must be a positive integer.")
++
++        super().__init__(
++            min=min,
++            max=max,
++            min_open=min_open,
++            max_open=max_open,
++            clamp=clamp,
++            step=step,
++        )
++
+     def _clamp(self, bound: int, dir: t.Literal[1, -1], open: bool) -> int:
+         if not open:
+             return bound
+@@ -798,6 +838,7 @@
+         min_open: bool = False,
+         max_open: bool = False,
+         clamp: bool = False,
++        step: int | float | None = None,
+     ) -> None:
+         super().__init__(
+             min=min, max=max, min_open=min_open, max_open=max_open, clamp=clamp
+@@ -805,6 +846,34 @@
+ 
+         if (min_open or max_open) and clamp:
+             raise TypeError("Clamping is not supported for open bounds.")
++
++        if step is None:
++            self.step = None
++        else:
++            if type(step) not in (int, float):
++                raise TypeError("step must be a positive finite number.")
++
++            try:
++                float_step = float(step)
++            except OverflowError:
++                raise TypeError("step must be a positive finite number.") from None
++
++            import math
++
++            if not math.isfinite(float_step) or float_step <= 0:
++                raise TypeError("step must be a positive finite number.")
++
++            self.step = float_step
++
++    def _is_multiple(
++        self: _NumberRangeBase[t.Any, float], value: float, step: float
++    ) -> bool:
++        import math
++
++        quotient = value / step
++        return math.isfinite(quotient) and math.isclose(
++            quotient, round(quotient), rel_tol=0, abs_tol=1e-9
++        )
+ 
+     def _clamp(self, bound: float, dir: t.Literal[1, -1], open: bool) -> float:
+         if not open:

@@ -1,0 +1,16 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "stage": "smoke",
+  "system": "",
+  "prompt": "Reply with exactly the word OK.",
+  "temperature": 0.0,
+  "max_tokens": 1000,
+  "text": "OK",
+  "usage": {
+    "tokens_in": 7,
+    "tokens_out": 90,
+    "tokens_cached": 0,
+    "usd": 0.00034275
+  },
+  "created": "2026-12-01T13:25:52+00:00"
+}

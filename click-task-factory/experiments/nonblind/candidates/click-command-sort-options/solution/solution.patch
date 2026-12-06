@@ -1,0 +1,52 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -984,6 +984,8 @@
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param sort_options: Sort option help records alphabetically. Defaults to
++                         preserving declaration order.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1034,7 @@
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    sort_options: bool
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1050,7 @@
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        sort_options: bool = False,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1080,7 @@
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.sort_options = sort_options
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1299,11 +1304,14 @@
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++                opts.append((param, rv))
++
++        if self.sort_options:
++            opts.sort(key=lambda item: item[0].opts[0] if item[0].opts else "")
+ 
+         if opts:
+             with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++                formatter.write_dl([record for _, record in opts])
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.

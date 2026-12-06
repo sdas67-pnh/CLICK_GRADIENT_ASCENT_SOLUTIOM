@@ -1,0 +1,20 @@
+{
+  "task_id": "click-option-one-of-group",
+  "category": "cross_param_rule",
+  "has_spec": true,
+  "has_solution": true,
+  "has_tests": true,
+  "fail_to_pass": 11,
+  "local_oracle_ok": true,
+  "local_oracle": "11/11",
+  "local_nop_ok": true,
+  "flake_stable": true,
+  "mutation_score": 0.95,
+  "patch_coverage": 1.0,
+  "leak": "GREEN",
+  "manual_fixes": 1,
+  "harbor": null,
+  "locally_valid": true,
+  "valid": true,
+  "valid_source": "local checks; not run in Harbor"
+}

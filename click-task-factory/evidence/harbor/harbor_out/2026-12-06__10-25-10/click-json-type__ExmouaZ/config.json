@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-json-type"
+    },
+    "trial_name": "click-json-type__ExmouaZ",
+    "trials_dir": "harbor_out/2026-12-06__10-25-10",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "497a2b34-b1d3-455d-9bf9-f138dfa0e0c5"
+}

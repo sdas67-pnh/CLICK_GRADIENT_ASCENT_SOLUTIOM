@@ -1,0 +1,64 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1674,6 +1674,7 @@
+     :param name: The name of the group command.
+     :param commands: Map names to :class:`Command` objects. Can be a list, which
+         will use :attr:`Command.name` as the keys.
++    :param case_sensitive: Whether subcommand lookup is case-sensitive.
+     :param invoke_without_command: Invoke the group's callback even if a
+         subcommand is not given.
+     :param no_args_is_help: If no arguments are given, show the group's help and
+@@ -1722,6 +1723,7 @@
+     # Literal[type] isn't valid, so use Type[type]
+ 
+     commands: cabc.MutableMapping[str, Command]
++    case_sensitive: bool
+     invoke_without_command: bool
+     subcommand_metavar: str
+     chain: bool
+@@ -1733,6 +1735,7 @@
+         commands: cabc.MutableMapping[str, Command]
+         | cabc.Sequence[Command]
+         | None = None,
++        case_sensitive: bool = True,
+         invoke_without_command: bool = False,
+         no_args_is_help: bool | None = None,
+         subcommand_metavar: str | None = None,
+@@ -1740,6 +1743,10 @@
+         result_callback: t.Callable[..., t.Any] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
++        if not isinstance(case_sensitive, bool):
++            raise TypeError("case_sensitive must be a bool.")
++
++        self.case_sensitive = case_sensitive
+         super().__init__(name, **kwargs)
+ 
+         if commands is None:
+@@ -1960,7 +1967,25 @@
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        command = self.commands.get(cmd_name)
++
++        if command is not None or self.case_sensitive:
++            return command
++
++        matches = [
++            (name, command)
++            for name, command in self.commands.items()
++            if name.lower() == cmd_name.lower()
++        ]
++
++        if len(matches) > 1:
++            names = ", ".join(name for name, _ in matches)
++            raise UsageError(f"Ambiguous command '{cmd_name}': matches {names}", ctx)
++
++        if matches:
++            return matches[0][1]
++
++        return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""

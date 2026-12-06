@@ -1,0 +1,11 @@
+{
+  "task_id": "click-json-type",
+  "title": "click.JSON parameter type",
+  "category": "parsing",
+  "summary": "API: `click.JSON` is a new `ParamType` class exported from `click` and `click.types`, constructed as `click.JSON()` with no arguments. Behaviour: it converts a command-line string with `json.loads` and returns the resulting Python value, so `type=click.JSON()` accepts JSON objects, arrays, strings, numbers, booleans, and null. Edge cases: an empty string or malformed JSON raises `click.BadParameter('Invalid JSON value: <repr>')`; JSON null converts to `None`. Regression risk: no existing type or conversion path changes unless `click.JSON()` is explicitly used.",
+  "files_touched": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+  ],
+  "prompt_version": "v1"
+}

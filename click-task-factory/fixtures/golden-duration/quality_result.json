@@ -1,0 +1,9 @@
+{
+  "task_id": "click-duration-type",
+  "category": "parsing",
+  "mutation_score": 0.85,
+  "patch_coverage": 0.95,
+  "leak_found": false,
+  "max_similarity_to_others": 0.12,
+  "rejection_reasons": []
+}

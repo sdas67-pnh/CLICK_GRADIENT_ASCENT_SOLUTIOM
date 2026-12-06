@@ -1,0 +1,12 @@
+{
+  "task_id": "click-group-case-insensitive",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "issues": [],
+  "fact_problems": [],
+  "errors_per_attempt": [
+    []
+  ]
+}

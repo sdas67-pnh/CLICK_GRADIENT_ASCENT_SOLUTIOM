@@ -1,0 +1,10 @@
+{
+  "task_id": "click-command-sort-options",
+  "title": "Sorted options in help output",
+  "category": "output_format",
+  "summary": "API: `click.Command(..., sort_options=False)` adds an optional `sort_options` flag; `click.Group` inherits it. Behaviour: when `sort_options=True`, `format_options` sorts the rendered option help records alphabetically by their first option string before writing the Options section. Edge cases: options without a help record are still omitted; the automatic `--help` option participates in sorting; `sort_options=False` preserves declaration order exactly. Regression risk: help output for commands that do not pass `sort_options=True` is byte-for-byte unchanged.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

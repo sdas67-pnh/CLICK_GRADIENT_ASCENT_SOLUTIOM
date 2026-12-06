@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "harbor_out",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-option-disjoint-values"
+        }
+    ]
+}

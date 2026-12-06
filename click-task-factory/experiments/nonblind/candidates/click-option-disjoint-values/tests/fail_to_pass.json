@@ -1,0 +1,11 @@
+[
+  "tests/test_feature.py::test_non_overlapping_values_parse_normally",
+  "tests/test_feature.py::test_single_overlap_has_exact_error_output",
+  "tests/test_feature.py::test_multiple_overlaps_are_unique_and_follow_include_order",
+  "tests/test_feature.py::test_overlap_compares_converted_values",
+  "tests/test_feature.py::test_disjoint_with_requires_multiple_at_construction",
+  "tests/test_feature.py::test_missing_reference_raises_exact_type_error",
+  "tests/test_feature.py::test_reference_to_single_value_option_raises_exact_type_error",
+  "tests/test_feature.py::test_help_does_not_validate_a_missing_reference",
+  "tests/test_feature.py::test_nonempty_defaults_are_checked_for_overlap"
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "single:gpt-6-luna",
+    "reader_model": null,
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "",
+    "words": 438,
+    "calls": 1,
+    "tokens_out": 3712,
+    "usd": 0.001299,
+    "error": ""
+  },
+  {
+    "name": "read:gpt-6-luna->write:gpt-6-luna",
+    "reader_model": "openai/gpt-6-luna",
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "- `show_default` is not in either visible constructor signature. As written, `Argument(..., show_default=...)` is passed through `attrs` to `Parameter`, whose shown signature does not accept it.\n- Calling callable defaults through `get_default(ctx)` and the proposed help-record formats are not shown, so they cannot be confirmed from these excerpts.",
+    "words": 480,
+    "calls": 2,
+    "tokens_out": 5520,
+    "usd": 0.001906,
+    "error": ""
+  }
+]

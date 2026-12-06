@@ -1,0 +1,70 @@
+{
+  "click-argument-show-default": {
+    "blind": "10/12",
+    "blind_score": 0.833,
+    "nonblind": "10/12",
+    "nonblind_score": 0.833
+  },
+  "click-command-sort-options": {
+    "blind": "7/9",
+    "blind_score": 0.778,
+    "nonblind": "7/9",
+    "nonblind_score": 0.778
+  },
+  "click-group-case-insensitive": {
+    "blind": "17/19",
+    "blind_score": 0.895,
+    "nonblind": "16/19",
+    "nonblind_score": 0.842
+  },
+  "click-group-default-command": {
+    "blind": "18/24",
+    "blind_score": 0.75,
+    "nonblind": "18/24",
+    "nonblind_score": 0.75
+  },
+  "click-intrange-floatrange-step": {
+    "blind": "38/46",
+    "blind_score": 0.826,
+    "nonblind": "38/46",
+    "nonblind_score": 0.826
+  },
+  "click-json-type": {
+    "blind": "5/6",
+    "blind_score": 0.833,
+    "nonblind": "5/6",
+    "nonblind_score": 0.833
+  },
+  "click-option-disjoint-values": {
+    "blind": "39/43",
+    "blind_score": 0.907,
+    "nonblind": "38/43",
+    "nonblind_score": 0.884
+  },
+  "click-option-max-count": {
+    "blind": "14/16",
+    "blind_score": 0.875,
+    "nonblind": "14/16",
+    "nonblind_score": 0.875
+  },
+  "click-option-one-of-group": {
+    "blind": "19/20",
+    "blind_score": 0.95,
+    "nonblind": "19/20",
+    "nonblind_score": 0.95
+  },
+  "click-option-split": {
+    "blind": "30/36",
+    "blind_score": 0.833,
+    "nonblind": "30/36",
+    "nonblind_score": 0.833
+  },
+  "_total": {
+    "blind": "197/231",
+    "nonblind": "195/231"
+  },
+  "_first_pass_oracle_ok": {
+    "blind": "6/10 (T29)",
+    "nonblind": "7/10 (T30)"
+  }
+}

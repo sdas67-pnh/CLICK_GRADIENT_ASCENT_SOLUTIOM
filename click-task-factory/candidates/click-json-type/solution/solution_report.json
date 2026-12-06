@@ -1,0 +1,23 @@
+{
+  "task_id": "click-json-type",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 2,
+  "passed": true,
+  "check": {
+    "applied": true,
+    "apply_errors": [],
+    "examples_total": 3,
+    "examples_failed": [],
+    "suite_ran": true,
+    "suite_ok": true,
+    "suite_summary": "2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 10.59s"
+  },
+  "problems_per_attempt": [
+    [
+      "existing click tests failed: 1 failed, 684 passed, 31000 deselected, 1 xfailed in 6.68s | E           AssertionError: assert 'json' in {'__future__', 'abc', 'codecs', 'collections', 'collections.abc', 'configparser', ...} | FAILED tests/test_imports.py::test_light_imports - AssertionError: assert 'js..."
+    ],
+    []
+  ],
+  "note": "local pre-check only; validity is decided by the Docker nop/oracle run"
+}

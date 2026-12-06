@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "harbor_out",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-intrange-floatrange-step"
+        }
+    ]
+}

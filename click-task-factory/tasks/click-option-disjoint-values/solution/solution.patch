@@ -1,0 +1,119 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,74 @@
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        for param in self.params:
++            if not isinstance(param, Option) or param.disjoint_with is None:
++                continue
++
++            option_spelling = param.opts[0] if param.opts else param.name
++            matches = [
++                candidate
++                for candidate in self.params
++                if isinstance(candidate, Option)
++                and candidate.name == param.disjoint_with
++            ]
++
++            if not matches:
++                raise TypeError(
++                    f"Option '{option_spelling}' disjoint_with="
++                    f"'{param.disjoint_with}' does not match an option on this command."
++                )
++
++            if len(matches) > 1:
++                raise TypeError(
++                    f"Option '{option_spelling}' disjoint_with="
++                    f"'{param.disjoint_with}' matches more than one option on this command."
++                )
++
++            other = matches[0]
++
++            if other is param:
++                raise TypeError(
++                    f"Option '{option_spelling}' disjoint_with="
++                    f"'{param.disjoint_with}' must refer to a different option."
++                )
++
++            if not other.multiple:
++                raise TypeError(
++                    f"Option '{option_spelling}' disjoint_with="
++                    f"'{param.disjoint_with}' must refer to an option with multiple=True."
++                )
++
++            values = ctx.params.get(param.name, ())
++            other_values = ctx.params.get(other.name, ())
++
++            if not values or not other_values:
++                continue
++
++            overlapping = []
++
++            for value in values:
++                if not any(value == other_value for other_value in other_values):
++                    continue
++                if any(value == previous for previous in overlapping):
++                    continue
++                overlapping.append(value)
++
++            if overlapping:
++                formatted_values = ", ".join(repr(value) for value in overlapping)
++                other_spelling = other.opts[0] if other.opts else other.name
++
++                if len(overlapping) == 1:
++                    message = (
++                        f"value {formatted_values} also appears in '{other_spelling}'"
++                    )
++                else:
++                    message = (
++                        f"values {formatted_values} also appear in '{other_spelling}'"
++                    )
++
++                raise BadParameter(message, ctx=ctx, param=param)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2904,6 +2972,8 @@
+     :param show_envvar: Controls if an environment variable should be
+         shown on the help page and error messages.
+         Normally, environment variables are not shown.
++    :param disjoint_with: The name of another multiple option whose values
++        must not overlap with this option's values.
+     :param prompt: If set to ``True`` or a non empty string then the
+         user will be prompted for input. If set to ``True`` the prompt
+         will be the option name capitalized. A deprecated option cannot be
+@@ -2979,6 +3049,7 @@
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    disjoint_with: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3070,7 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        disjoint_with: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3125,7 @@
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.disjoint_with = disjoint_with
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3181,6 +3254,8 @@
+         Called once, after every other attribute has been assigned, so each check can
+         read the final state.
+         """
++        if self.disjoint_with is not None and not self.multiple:
++            raise TypeError("disjoint_with requires multiple=True")
+         if not __debug__:
+             return
+         if deprecated and prompt:

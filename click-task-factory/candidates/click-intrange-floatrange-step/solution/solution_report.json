@@ -1,0 +1,24 @@
+{
+  "task_id": "click-intrange-floatrange-step",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 2,
+  "passed": true,
+  "check": {
+    "applied": true,
+    "apply_errors": [],
+    "examples_total": 2,
+    "examples_failed": [],
+    "suite_ran": true,
+    "suite_ok": true,
+    "suite_summary": "2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 10.23s"
+  },
+  "problems_per_attempt": [
+    [
+      "spec example failed: example 1: Traceback (most recent call last):\n  File \"C:\\Users\\shrey\\AppData\\Local\\Temp\\factory-solution-zoe92dwh\\example_1.py\", line 15, in <module>\n    assert result.output == (\n           ^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n    )\n    ^\nAssertionError",
+      "existing click tests failed: 1 failed, 684 passed, 31000 deselected, 1 xfailed in 6.28s | E           AssertionError: assert 'math' in {'__future__', 'abc', 'codecs', 'collections', 'collections.abc', 'configparser', ...} | FAILED tests/test_imports.py::test_light_imports - AssertionError: assert 'ma..."
+    ],
+    []
+  ],
+  "note": "local pre-check only; validity is decided by the Docker nop/oracle run"
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-argument-show-default"
+    },
+    "trial_name": "click-argument-show-default__NJcXtzU",
+    "trials_dir": "harbor_out/2026-12-06__10-36-40",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "cfa12e67-7de2-457d-b03b-255d07b5dde5"
+}

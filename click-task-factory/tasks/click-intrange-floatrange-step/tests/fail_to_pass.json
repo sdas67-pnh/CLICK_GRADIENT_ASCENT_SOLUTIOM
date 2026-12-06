@@ -1,0 +1,14 @@
+[
+  "tests/test_feature.py::test_int_range_accepts_multiples_and_reports_non_multiple",
+  "tests/test_feature.py::test_int_range_accepts_negative_multiples_and_zero",
+  "tests/test_feature.py::test_float_range_accepts_decimal_multiples_and_reports_non_multiple",
+  "tests/test_feature.py::test_float_range_uses_tolerance_on_the_quotient",
+  "tests/test_feature.py::test_float_range_rejects_a_non_finite_quotient",
+  "tests/test_feature.py::test_int_range_rejects_invalid_steps",
+  "tests/test_feature.py::test_float_range_rejects_invalid_steps",
+  "tests/test_feature.py::test_float_range_open_bound_clamping_error_precedes_step_validation",
+  "tests/test_feature.py::test_int_range_checks_clamped_values_and_preserves_bound_failures",
+  "tests/test_feature.py::test_int_range_checks_declared_defaults",
+  "tests/test_feature.py::test_int_range_checks_environment_values",
+  "tests/test_feature.py::test_int_range_checks_each_value_for_multiple_options"
+]

@@ -1,0 +1,10 @@
+# Pin exact versions with `pip freeze` once the environment is settled.
+click>=8.1
+pydantic>=2.6
+scikit-learn>=1.4
+numpy>=1.26
+matplotlib>=3.8
+openai>=1.40          # client library for OpenAI (main model) and Perplexity's OpenAI-compatible API (backup)
+python-dotenv>=1.0
+pytest>=8.0
+# anthropic           # optional: only if LLM_PROVIDER=anthropic and someone has an Anthropic key

@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__10-36-40",
+    "jobs_dir": "harbor_out",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-argument-show-default"
+        }
+    ]
+}

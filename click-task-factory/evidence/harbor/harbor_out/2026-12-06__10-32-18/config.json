@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__10-32-18",
+    "jobs_dir": "harbor_out",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-option-disjoint-values"
+        }
+    ]
+}

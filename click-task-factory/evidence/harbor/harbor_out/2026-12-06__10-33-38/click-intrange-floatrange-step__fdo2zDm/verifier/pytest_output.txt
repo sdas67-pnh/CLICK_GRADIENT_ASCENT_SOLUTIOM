@@ -1,0 +1,187 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFF............................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+................................................sssssssssssssssssssss... [ 64%]
+...............ss....................................................... [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...................s.................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+__________ test_int_range_accepts_multiples_and_reports_non_multiple ___________
+
+    def test_int_range_accepts_multiples_and_reports_non_multiple():
+        @click.command()
+>       @click.option("--count", type=click.IntRange(step=5))
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:10: TypeError
+______________ test_int_range_accepts_negative_multiples_and_zero ______________
+
+    def test_int_range_accepts_negative_multiples_and_zero():
+        @click.command()
+>       @click.option("--count", type=click.IntRange(step=5))
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:32: TypeError
+_____ test_float_range_accepts_decimal_multiples_and_reports_non_multiple ______
+
+    def test_float_range_accepts_decimal_multiples_and_reports_non_multiple():
+        @click.command()
+>       @click.option("--amount", type=click.FloatRange(step=0.1))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:49: TypeError
+_______________ test_float_range_uses_tolerance_on_the_quotient ________________
+
+    def test_float_range_uses_tolerance_on_the_quotient():
+        @click.command()
+>       @click.option("--amount", type=click.FloatRange(step=0.1))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:71: TypeError
+________________ test_float_range_rejects_a_non_finite_quotient ________________
+
+    def test_float_range_rejects_a_non_finite_quotient():
+        @click.command()
+>       @click.option("--amount", type=click.FloatRange(step=5e-324))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: FloatRange.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:82: TypeError
+_____________________ test_int_range_rejects_invalid_steps _____________________
+
+    def test_int_range_rejects_invalid_steps():
+        invalid_steps = [0, -1, True, 1.0, "5"]
+    
+        for step in invalid_steps:
+            with pytest.raises(TypeError) as exc_info:
+                click.IntRange(step=step)
+    
+>           assert str(exc_info.value) == "step must be a positive integer."
+E           assert "_NumberRange...gument 'step'" == 'step must be...tive integer.'
+E             
+E             - step must be a positive integer.
+E             + _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:103: AssertionError
+____________________ test_float_range_rejects_invalid_steps ____________________
+
+    def test_float_range_rejects_invalid_steps():
+        invalid_steps = [
+            True,
+            0,
+            -1,
+            math.inf,
+            math.nan,
+            "0.1",
+            10**10000,
+        ]
+    
+        for step in invalid_steps:
+            with pytest.raises(TypeError) as exc_info:
+                click.FloatRange(step=step)
+    
+>           assert str(exc_info.value) == "step must be a positive finite number."
+E           assert "FloatRange._...gument 'step'" == 'step must be...inite number.'
+E             
+E             - step must be a positive finite number.
+E             + FloatRange.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:121: AssertionError
+_____ test_float_range_open_bound_clamping_error_precedes_step_validation ______
+
+    def test_float_range_open_bound_clamping_error_precedes_step_validation():
+        with pytest.raises(TypeError) as exc_info:
+            click.FloatRange(min=0, min_open=True, clamp=True, step=0)
+    
+>       assert str(exc_info.value) == "Clamping is not supported for open bounds."
+E       assert "FloatRange._...gument 'step'" == 'Clamping is ... open bounds.'
+E         
+E         - Clamping is not supported for open bounds.
+E         + FloatRange.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:128: AssertionError
+______ test_int_range_checks_clamped_values_and_preserves_bound_failures _______
+
+    def test_int_range_checks_clamped_values_and_preserves_bound_failures():
+        @click.command()
+        @click.option(
+            "--count",
+>           type=click.IntRange(min=0, max=10, clamp=True, step=5),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:135: TypeError
+___________________ test_int_range_checks_declared_defaults ____________________
+
+    def test_int_range_checks_declared_defaults():
+        @click.command()
+>       @click.option("--count", type=click.IntRange(step=5), default=7)
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:159: TypeError
+___________________ test_int_range_checks_environment_values ___________________
+
+    def test_int_range_checks_environment_values():
+        @click.command()
+>       @click.option("--count", type=click.IntRange(step=5), envvar="COUNT")
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:175: TypeError
+____________ test_int_range_checks_each_value_for_multiple_options _____________
+
+    def test_int_range_checks_each_value_for_multiple_options():
+        @click.command()
+>       @click.option("--count", type=click.IntRange(step=5), multiple=True)
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature.py:191: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_int_range_accepts_multiples_and_reports_non_multiple
+FAILED tests/test_feature.py::test_int_range_accepts_negative_multiples_and_zero
+FAILED tests/test_feature.py::test_float_range_accepts_decimal_multiples_and_reports_non_multiple
+FAILED tests/test_feature.py::test_float_range_uses_tolerance_on_the_quotient
+FAILED tests/test_feature.py::test_float_range_rejects_a_non_finite_quotient
+FAILED tests/test_feature.py::test_int_range_rejects_invalid_steps - assert "...
+FAILED tests/test_feature.py::test_float_range_rejects_invalid_steps - assert...
+FAILED tests/test_feature.py::test_float_range_open_bound_clamping_error_precedes_step_validation
+FAILED tests/test_feature.py::test_int_range_checks_clamped_values_and_preserves_bound_failures
+FAILED tests/test_feature.py::test_int_range_checks_declared_defaults - TypeE...
+FAILED tests/test_feature.py::test_int_range_checks_environment_values - Type...
+FAILED tests/test_feature.py::test_int_range_checks_each_value_for_multiple_options
+12 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.24s

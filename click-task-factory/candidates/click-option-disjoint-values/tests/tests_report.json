@@ -1,0 +1,76 @@
+{
+  "task_id": "click-option-disjoint-values",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "2c8f34b69164434a56b04abdc8cac49c926de3fe6b8872baf962dbafb4e5b376",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_option_requires_multiple_when_disjoint_with_is_set",
+    "test_option_decorator_requires_multiple_when_disjoint_with_is_set",
+    "test_missing_reference_raises_type_error_when_parsing",
+    "test_self_reference_raises_type_error_when_parsing",
+    "test_reference_to_non_multiple_option_raises_type_error",
+    "test_single_overlapping_value_has_exact_error_output",
+    "test_multiple_overlaps_are_distinct_and_follow_declaring_value_order",
+    "test_overlap_is_checked_after_values_are_converted",
+    "test_overlapping_values_from_defaults_are_rejected",
+    "test_overlapping_values_from_environment_are_rejected",
+    "test_help_skips_reference_validation",
+    "test_non_overlapping_values_are_accepted"
+  ],
+  "fail_to_pass_count": 12,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_option_requires_multiple_when_disjoint_with_is_set",
+      "tests/test_feature.py::test_option_decorator_requires_multiple_when_disjoint_with_is_set",
+      "tests/test_feature.py::test_missing_reference_raises_type_error_when_parsing",
+      "tests/test_feature.py::test_self_reference_raises_type_error_when_parsing",
+      "tests/test_feature.py::test_reference_to_non_multiple_option_raises_type_error",
+      "tests/test_feature.py::test_single_overlapping_value_has_exact_error_output",
+      "tests/test_feature.py::test_multiple_overlaps_are_distinct_and_follow_declaring_value_order",
+      "tests/test_feature.py::test_overlap_is_checked_after_values_are_converted",
+      "tests/test_feature.py::test_overlapping_values_from_defaults_are_rejected",
+      "tests/test_feature.py::test_overlapping_values_from_environment_are_rejected",
+      "tests/test_feature.py::test_help_skips_reference_validation",
+      "tests/test_feature.py::test_non_overlapping_values_are_accepted"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_option_requires_multiple_when_disjoint_with_is_set",
+      "tests/test_feature.py::test_option_decorator_requires_multiple_when_disjoint_with_is_set",
+      "tests/test_feature.py::test_missing_reference_raises_type_error_when_parsing",
+      "tests/test_feature.py::test_self_reference_raises_type_error_when_parsing",
+      "tests/test_feature.py::test_reference_to_non_multiple_option_raises_type_error",
+      "tests/test_feature.py::test_single_overlapping_value_has_exact_error_output",
+      "tests/test_feature.py::test_multiple_overlaps_are_distinct_and_follow_declaring_value_order",
+      "tests/test_feature.py::test_overlap_is_checked_after_values_are_converted",
+      "tests/test_feature.py::test_overlapping_values_from_defaults_are_rejected",
+      "tests/test_feature.py::test_overlapping_values_from_environment_are_rejected",
+      "tests/test_feature.py::test_help_skips_reference_validation",
+      "tests/test_feature.py::test_non_overlapping_values_are_accepted"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

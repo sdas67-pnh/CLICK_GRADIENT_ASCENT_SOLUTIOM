@@ -1,0 +1,112 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2567,6 +2567,30 @@
+         """Convert and validate a value against the parameter's
+         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.
+         """
++        if (
++            isinstance(self, Option)
++            and self.split is not None
++            and ctx.get_parameter_source(self.name)
++            in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++                ParameterSource.PROMPT,
++            )
++        ):
++            if isinstance(value, str):
++                values = [value]
++            else:
++                values = value
++
++            pieces = []
++            for item in values:
++                if isinstance(item, str):
++                    pieces.extend(item.split(self.split))
++                else:
++                    pieces.append(item)
++
++            return tuple(self.type(piece, param=self, ctx=ctx) for piece in pieces)
++
+         if value is None:
+             if self.multiple or self.nargs == -1:
+                 return ()
+@@ -2925,6 +2949,8 @@
+                      multiple times and recorded.  This is similar to ``nargs``
+                      in how it works but supports arbitrary number of
+                      arguments.
++    :param split: An optional non-empty delimiter for splitting each supplied
++                  value when ``multiple=True``.
+     :param count: this flag makes an option increment an integer.
+     :param allow_from_autoenv: if this is enabled then the value of this
+                                parameter will be pulled from an environment
+@@ -2979,6 +3005,7 @@
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    split: str | None
+ 
+     def __init__(
+         self,
+@@ -2991,6 +3018,7 @@
+         is_flag: bool | None = None,
+         flag_value: t.Any = UNSET,
+         multiple: bool = False,
++        split: str | None = None,
+         count: bool = False,
+         allow_from_autoenv: bool = True,
+         type: types.ParamType[t.Any] | t.Any | None = None,
+@@ -3045,6 +3073,7 @@
+         # this?", and any future feature needing the same distinction can reuse it
+         # without reintroducing parallel "was it explicit?" tracking.
+         self.flag_value = flag_value
++        self.split = split
+         self.count = count
+         if count and self.default is UNSET:
+             self.default = 0
+@@ -3183,6 +3212,14 @@
+         """
+         if not __debug__:
+             return
++        if self.split is not None and not isinstance(self.split, str):
++            raise TypeError("split must be a string")
++        if self.split == "":
++            raise ValueError("split delimiter must not be empty")
++        if self.split is not None and not self.multiple:
++            raise TypeError("split requires multiple=True")
++        if self.split is not None and (self.is_flag or self.count):
++            raise TypeError("split requires a value-taking option")
+         if deprecated and prompt:
+             raise ValueError("`deprecated` options cannot use `prompt`.")
+         if self.nargs == -1:
+@@ -3562,6 +3599,11 @@
+ 
+         :meta private:
+         """
++        if self.split is not None and isinstance(self.envvar, str):
++            rv = os.environ.get(self.envvar)
++            if rv is not None:
++                return rv
++
+         rv = super().resolve_envvar_value(ctx)
+ 
+         if rv is not None:
+@@ -3571,7 +3613,7 @@
+             envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+             rv = os.environ.get(envvar)
+ 
+-            if rv:
++            if rv is not None and (rv or self.split is not None):
+                 return rv
+ 
+         return None
+@@ -3594,6 +3636,9 @@
+         # Absent environment variable or an empty string is interpreted as unset.
+         if rv is None:
+             return None
++
++        if self.split is not None:
++            return rv
+ 
+         # Non-boolean flags are more liberal in what they accept. But a flag being a
+         # flag, its envvar value still needs to be analyzed to determine if the flag is

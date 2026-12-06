@@ -1,0 +1,10 @@
+{
+  "task_id": "click-option-one-of-group",
+  "title": "Option one_of group requirement",
+  "category": "cross_param_rule",
+  "summary": "API: add `one_of: str | None = None` to `click.Option.__init__` and accept it through `click.option(..., one_of='group')`; `one_of` is a non-empty group name. Behaviour: options sharing the same `one_of` value form a group, and after parsing `Command.parse_args` checks each group; if no option in the group was provided (its `ParameterSource` is neither `DEFAULT` nor `DEFAULT_MAP`), it raises `UsageError` via `ctx.fail` with the exact message `Missing option: one of --user, --token is required.` listing the group's option strings in declaration order. Edge cases: an option with a default that was not given counts as not provided; a group with only one option still requires that option; passing an empty string or non-string `one_of` raises `TypeError` at construction. Regression risk: options without `one_of` are never checked, and parsing order, help output, and existing error messages are unchanged.",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "prompt_version": "v1"
+}

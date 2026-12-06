@@ -1,0 +1,12 @@
+[
+  "tests/test_feature.py::test_splits_each_repeated_command_line_value_and_converts_pieces",
+  "tests/test_feature.py::test_split_uses_exact_multichar_delimiter_without_trimming",
+  "tests/test_feature.py::test_split_preserves_empty_pieces_at_delimiter_boundaries",
+  "tests/test_feature.py::test_splits_environment_variable_value",
+  "tests/test_feature.py::test_empty_environment_variable_produces_one_empty_piece",
+  "tests/test_feature.py::test_multiple_default_is_not_split",
+  "tests/test_feature.py::test_non_string_split_raises_type_error_with_exact_message",
+  "tests/test_feature.py::test_empty_split_raises_value_error_before_other_configuration_errors",
+  "tests/test_feature.py::test_split_requires_multiple_true_before_flag_validation",
+  "tests/test_feature.py::test_split_is_rejected_for_flag_and_count_options"
+]

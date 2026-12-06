@@ -1,0 +1,72 @@
+{
+  "task_id": "click-option-one-of-group",
+  "prompt_version": "v1",
+  "model": "openai/gpt-6-luna",
+  "attempts": 1,
+  "passed": true,
+  "blind_wall": {
+    "inputs": [
+      "instruction.md",
+      "repo_map.public_api_summary"
+    ],
+    "excluded": [
+      "solution.patch",
+      "context.md",
+      "facts.md",
+      "feature.json:files_touched"
+    ],
+    "instruction_sha256": "f9d75aad6ce5d8ce14447945a82ace3ad948433bf492900277202e1d2bcbea53",
+    "public_api_sha256": "d340a5a3eb0dcf4f970b0cccb4d60e9a64f1f1f52cfc8a77b0ed06f4a3f60050"
+  },
+  "test_names": [
+    "test_invalid_one_of_value_raises_exact_type_error",
+    "test_missing_group_member_reports_exact_usage_error",
+    "test_command_line_option_satisfies_group",
+    "test_declared_default_does_not_satisfy_group",
+    "test_default_map_value_does_not_satisfy_group",
+    "test_environment_variable_satisfies_group",
+    "test_explicit_empty_string_satisfies_group",
+    "test_nonadjacent_group_members_are_checked_in_first_declaration_order",
+    "test_group_names_are_case_sensitive",
+    "test_help_exits_without_enforcing_group_requirement"
+  ],
+  "fail_to_pass_count": 11,
+  "lint_errors": [],
+  "nop_check": {
+    "ran": true,
+    "collected": [
+      "tests/test_feature.py::test_invalid_one_of_value_raises_exact_type_error[]",
+      "tests/test_feature.py::test_invalid_one_of_value_raises_exact_type_error[42]",
+      "tests/test_feature.py::test_missing_group_member_reports_exact_usage_error",
+      "tests/test_feature.py::test_command_line_option_satisfies_group",
+      "tests/test_feature.py::test_declared_default_does_not_satisfy_group",
+      "tests/test_feature.py::test_default_map_value_does_not_satisfy_group",
+      "tests/test_feature.py::test_environment_variable_satisfies_group",
+      "tests/test_feature.py::test_explicit_empty_string_satisfies_group",
+      "tests/test_feature.py::test_nonadjacent_group_members_are_checked_in_first_declaration_order",
+      "tests/test_feature.py::test_group_names_are_case_sensitive",
+      "tests/test_feature.py::test_help_exits_without_enforcing_group_requirement"
+    ],
+    "failed_on_nop": [
+      "tests/test_feature.py::test_invalid_one_of_value_raises_exact_type_error[]",
+      "tests/test_feature.py::test_invalid_one_of_value_raises_exact_type_error[42]",
+      "tests/test_feature.py::test_missing_group_member_reports_exact_usage_error",
+      "tests/test_feature.py::test_command_line_option_satisfies_group",
+      "tests/test_feature.py::test_declared_default_does_not_satisfy_group",
+      "tests/test_feature.py::test_default_map_value_does_not_satisfy_group",
+      "tests/test_feature.py::test_environment_variable_satisfies_group",
+      "tests/test_feature.py::test_explicit_empty_string_satisfies_group",
+      "tests/test_feature.py::test_nonadjacent_group_members_are_checked_in_first_declaration_order",
+      "tests/test_feature.py::test_group_names_are_case_sensitive",
+      "tests/test_feature.py::test_help_exits_without_enforcing_group_requirement"
+    ],
+    "passed_on_nop": [],
+    "errors_on_nop": [],
+    "skipped_on_nop": [],
+    "collection_error": ""
+  },
+  "problems_per_attempt": [
+    []
+  ],
+  "note": "blind pre-check against unpatched click only; Docker nop/oracle decides final validity"
+}

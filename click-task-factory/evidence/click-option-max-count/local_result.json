@@ -1,0 +1,20 @@
+{
+  "task_id": "click-option-max-count",
+  "category": "modify_existing",
+  "has_spec": true,
+  "has_solution": true,
+  "has_tests": true,
+  "fail_to_pass": 12,
+  "local_oracle_ok": true,
+  "local_oracle": "12/12",
+  "local_nop_ok": true,
+  "flake_stable": true,
+  "mutation_score": 0.875,
+  "patch_coverage": 0.909,
+  "leak": "GREEN",
+  "manual_fixes": 2,
+  "harbor": null,
+  "locally_valid": true,
+  "valid": true,
+  "valid_source": "local checks; not run in Harbor"
+}

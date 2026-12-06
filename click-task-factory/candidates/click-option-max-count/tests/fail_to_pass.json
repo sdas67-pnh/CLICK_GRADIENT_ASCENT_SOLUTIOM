@@ -1,0 +1,14 @@
+[
+  "tests/test_feature.py::test_count_at_maximum_and_omitted_count_are_accepted",
+  "tests/test_feature.py::test_count_above_maximum_has_exact_error_output",
+  "tests/test_feature.py::test_environment_variable_count_is_checked_against_maximum",
+  "tests/test_feature.py::test_explicit_default_count_is_checked_against_maximum",
+  "tests/test_feature.py::test_max_count_requires_count_option",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[0]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[-1]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[1.5]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[True]",
+  "tests/test_feature.py::test_max_count_must_be_a_positive_non_boolean_integer[False]",
+  "tests/test_feature.py::test_invalid_max_count_validation_precedes_count_requirement",
+  "tests/test_feature.py::test_help_bypasses_count_limit_and_does_not_display_maximum"
+]

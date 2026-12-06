@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-json-type"
+    },
+    "trial_name": "click-json-type__crJxv5N",
+    "trials_dir": "harbor_out/2026-12-06__14-48-32",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "37db2311-e8e3-474f-86a6-8e5ae8bb07b0"
+}

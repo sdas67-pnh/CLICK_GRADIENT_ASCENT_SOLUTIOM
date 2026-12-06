@@ -1,0 +1,34 @@
+[
+  {
+    "name": "single:gpt-6-luna",
+    "reader_model": null,
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "",
+    "words": 515,
+    "calls": 1,
+    "tokens_out": 3938,
+    "usd": 0.001357,
+    "error": ""
+  },
+  {
+    "name": "read:gpt-6-luna->write:gpt-6-luna",
+    "reader_model": "openai/gpt-6-luna",
+    "writer_model": "openai/gpt-6-luna",
+    "lint_ok": true,
+    "lint_errors": [],
+    "attempts": 1,
+    "fact_problems": [],
+    "fact_lines": 0,
+    "corrections": "- `default_command` is not present in the shown `Group.__init__` signature. Whether `click.group` forwards it, or how default-command dispatch and missing-default errors behave, is not shown.\n- The proposed no-argument precedence and `default_command=None` behavior are not shown by this source.",
+    "words": 575,
+    "calls": 2,
+    "tokens_out": 5701,
+    "usd": 0.001931,
+    "error": ""
+  }
+]
