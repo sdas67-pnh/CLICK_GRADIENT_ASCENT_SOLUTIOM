@@ -1,4 +1,4 @@
-# Coding Task Factory for pallets/click
+# Coding Task Factory for click
 
 Innodata AI Hackathon, Track 1. This pipeline reads [pallets/click](https://github.com/pallets/click) at a pinned
 commit and produces feature-development tasks for coding agents. Each task has a spec, a reference solution and
