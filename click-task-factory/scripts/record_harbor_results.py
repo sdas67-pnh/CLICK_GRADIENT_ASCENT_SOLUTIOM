@@ -29,7 +29,20 @@ def main() -> None:
     rows = [ln.split("\t") for ln in a.matrix.read_text(encoding="utf-8").splitlines() if ln.strip()]
     tasks: dict[str, dict] = {}
     for tid, agent, reward, f2p, p2p_failed, job in rows:
-        t = tasks.setdefault(tid, {"nop": None, "oracle": [], "jobs": []})
+        job_path = Path(job)
+        if not job_path.is_absolute():
+            job_path = a.matrix.parent / job_path
+        proof_path = job_path / "factory_validation.json"
+        if not proof_path.is_file():
+            raise SystemExit(f"missing validation inputs for {job}; rerun with run_harbor_validation.py")
+        proof = json.loads(proof_path.read_text(encoding="utf-8"))
+        if (proof.get("task_id") != tid or proof.get("agent") != agent or not proof.get("artifact_hashes")
+                or not proof.get("package_hashes") or _reward(reward) != proof.get("reward")):
+            raise SystemExit(f"invalid validation inputs for {job}")
+        t = tasks.setdefault(tid, {"nop": None, "oracle": [], "jobs": [], "artifact_hashes": proof["artifact_hashes"],
+                                   "package_hashes": proof["package_hashes"]})
+        if proof["artifact_hashes"] != t["artifact_hashes"] or proof["package_hashes"] != t["package_hashes"]:
+            raise SystemExit(f"inconsistent validation inputs for {tid}")
         t["jobs"].append(job)
         if agent == "nop" and t["nop"] is None:
             t["nop"] = _reward(reward)
@@ -46,6 +59,7 @@ def main() -> None:
             "repair_attempts": 0,
             "harbor_version": a.harbor_version,
             "logs_dir": ", ".join(t["jobs"]),
+            "artifact_hashes": t["artifact_hashes"],
         }
         out = ROOT / "evidence" / tid / "run_result.json"
         out.parent.mkdir(parents=True, exist_ok=True)

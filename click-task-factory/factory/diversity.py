@@ -173,12 +173,13 @@ def load_candidates(tasks_dir: Path, results_dir: Path) -> list[Candidate]:
     # on Windows the default codec is cp1252, which breaks on characters such as an em dash or an arrow.
     for task in sorted(p for p in tasks_dir.iterdir() if p.is_dir() and (p / "instruction.md").is_file()):
         res_path = results_dir / task.name / "run_result.json"
-        res = json.loads(res_path.read_text(encoding="utf-8")) if res_path.exists() else {}
+        from factory.pipeline import harbor_result
+        res = harbor_result(results_dir.parent, task.name, tasks_dir, results_dir) or {}
         out.append(Candidate(
             task_id=task.name,
             text=(task / "instruction.md").read_text(encoding="utf-8"),
             category=res.get("category", ""),
             score=float(res.get("mutation_score", 0.0)),
-            valid=res.get("nop_reward") == 0.0 and res.get("oracle_reward") == 1.0,
+            valid=res.get("valid", False),
         ))
     return out

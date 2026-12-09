@@ -24,7 +24,11 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from factory.evidence import artifact_hashes, package_hashes
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = "https://github.com/pallets/click.git"
@@ -207,6 +211,11 @@ def build(task_id: str, out: Path, p2p: list[str], candidates: Path) -> Path:
     f2p = json.loads((src / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
     write(dst / "tests" / "fail_to_pass.json", json.dumps(f2p, indent=2) + "\n")
     write(dst / "tests" / "pass_to_pass.json", json.dumps(p2p, indent=0) + "\n")
+    hashes = artifact_hashes(dst)
+    package = package_hashes(dst)
+    if hashes is None or package is None:
+        raise ValueError("task package is missing validation artifacts")
+    write(dst / "artifact_manifest.json", json.dumps({"artifact_hashes": hashes, "package_hashes": package}, indent=2) + "\n")
     return dst
 
 

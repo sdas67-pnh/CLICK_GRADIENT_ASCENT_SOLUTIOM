@@ -240,6 +240,8 @@ def help_samples(repo: Path, timeout: int = 60) -> str:
     import subprocess
     import sys
 
+    if not (Path(repo) / "src" / "click" / "__init__.py").is_file():
+        return ""
     try:
         proc = subprocess.run([sys.executable, "-I", "-c", _HELP_SAMPLE_SCRIPT, str(Path(repo).resolve() / "src")],
                               capture_output=True, text=True, encoding="utf-8", timeout=timeout)

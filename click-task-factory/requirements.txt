@@ -1,5 +1,6 @@
 # Pin exact versions with `pip freeze` once the environment is settled.
 click>=8.1
+filelock>=3.13
 pydantic>=2.6
 scikit-learn>=1.4
 numpy>=1.26

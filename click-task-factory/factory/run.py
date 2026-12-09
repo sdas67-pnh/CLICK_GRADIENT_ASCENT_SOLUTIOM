@@ -382,16 +382,22 @@ def run(ctx: click.Context, repo: Path, n: int, candidates: int, candidates_dir:
                 break
         status[tid] = row
 
+    if any(any(v.startswith("FAILED") for v in row.values()) for row in status.values()):
+        raise click.ClickException("one or more candidate stages failed; see the run log")
+
     ready = [t for t in targets if (candidates_dir / t / "solution" / "solution.patch").is_file()
              and (candidates_dir / t / "tests" / "test_feature.py").is_file()]
     default_dir = candidates_dir.resolve() == (root / "candidates").resolve()
     if quality and ready and not default_dir:
         # scripts/*.py read <root>/candidates; running them here would check the wrong folder.
-        click.echo(f"[quality] skipped: the local check scripts only read {root / 'candidates'}")
+        raise click.ClickException(f"quality checks require candidates at {root / 'candidates'}")
     elif quality and ready:
-        pipeline.run_quality_scripts(root, ready, echo=click.echo, log=log)
+        try:
+            pipeline.run_quality_scripts(root, ready, repo=repo, echo=click.echo, log=log)
+        except (RuntimeError, OSError) as e:
+            raise click.ClickException(str(e)) from e
     with log.step("local_results"):
-        results = pipeline.local_results(root, pipeline.candidate_ids(candidates_dir), candidates_dir)
+        results = pipeline.local_results(root, pipeline.candidate_ids(candidates_dir), candidates_dir, repo=repo)
     with log.step("select") as rec:
         try:
             sel = pipeline.select(root, results, k=n, candidates_dir=candidates_dir)
@@ -416,13 +422,14 @@ def run(ctx: click.Context, repo: Path, n: int, candidates: int, candidates_dir:
 
 @cli.command()
 @click.option("--candidates-dir", type=click.Path(path_type=Path), default=Path("candidates"), show_default=True)
+@click.option("--repo", type=click.Path(path_type=Path), default=Path("click"), show_default=True)
 @click.option("--n", default=5, show_default=True)
-def report(candidates_dir: Path, n: int) -> None:
+def report(candidates_dir: Path, repo: Path, n: int) -> None:
     """Rebuild evidence/selection.json and evidence/report.md from files on disk (free, no LLM, no checks)."""
     from factory import pipeline, report as report_mod
 
     root = Path.cwd()
-    results = pipeline.local_results(root, pipeline.candidate_ids(candidates_dir), candidates_dir)
+    results = pipeline.local_results(root, pipeline.candidate_ids(candidates_dir), candidates_dir, repo=repo)
     try:
         sel = pipeline.select(root, results, k=n, candidates_dir=candidates_dir)
     except ValueError as e:

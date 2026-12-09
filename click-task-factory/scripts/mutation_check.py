@@ -14,6 +14,7 @@ Targets from the plan: mutation score >= 0.8 good, < 0.6 reject.
 import ast
 import copy
 import json
+import argparse
 import os
 import re
 import shutil
@@ -22,6 +23,10 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from factory import sandbox
+from factory.evidence import quality_inputs
 
 MAX_MUTANTS = 60
 TIMEOUTS = [0]   # mutants that hit TIMEOUT (counted as killed); reported per candidate
@@ -96,7 +101,7 @@ def mutation_sites(tree: ast.Module, added: set[int]) -> list[tuple[str, int, st
         if isinstance(node, ast.Compare):
             for j, op in enumerate(node.ops):
                 if type(op) in CMP_SWAP:
-                    sites.append(("cmp", i, f"line {ln}: {type(op).__name__} -> {CMP_SWAP[type(op)].__name__} (#{j})"))
+                    sites.append((f"cmp:{j}", i, f"line {ln}: {type(op).__name__} -> {CMP_SWAP[type(op)].__name__} (#{j})"))
         elif isinstance(node, ast.BoolOp):
             sites.append(("boolop", i, f"line {ln}: {type(node.op).__name__} -> {'Or' if isinstance(node.op, ast.And) else 'And'}"))
         elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
@@ -117,11 +122,9 @@ def mutate(tree: ast.Module, kind: str, index: int) -> ast.Module:
     t = copy.deepcopy(tree)
     nodes = list(ast.walk(t))
     node = nodes[index]
-    if kind == "cmp":
-        for j, op in enumerate(node.ops):
-            if type(op) in CMP_SWAP:
-                node.ops[j] = CMP_SWAP[type(op)]()
-                break
+    if kind.startswith("cmp:"):
+        j = int(kind.split(":", 1)[1])
+        node.ops[j] = CMP_SWAP[type(node.ops[j])]()
     elif kind == "boolop":
         node.op = ast.Or() if isinstance(node.op, ast.And) else ast.And()
     elif kind == "not":
@@ -154,26 +157,27 @@ def run_pytest(src_dir: Path, test_dir: Path, extra_env: dict | None = None) -> 
     """True if all tests pass."""
     env = dict(os.environ, PYTHONPATH=str(src_dir), PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", **(extra_env or {}))
     try:
-        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-o", "addopts=", "-p", "no:cacheprovider",
-                            "--rootdir", str(test_dir), "tests/test_feature.py"],
-                           cwd=test_dir, env=env, capture_output=True, text=True, timeout=TIMEOUT)
+        r = sandbox.run([sys.executable, "-m", "pytest", "-q", "-x", "-o", "addopts=", "-p", "no:cacheprovider",
+                         "--rootdir", str(test_dir), "tests/test_feature.py"],
+                        cwd=test_dir, workspace=test_dir.parent, env=env, timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
         TIMEOUTS[0] += 1
         return False
     return r.returncode == 0
 
 
-def check(root: Path, tid: str) -> dict:
+def check(root: Path, tid: str, repo: Path | None = None) -> dict:
+    repo = Path(repo or root / "click")
     cand = root / "candidates" / tid
     patch = cand / "solution" / "solution.patch"
     with tempfile.TemporaryDirectory(prefix="mut-") as td:
         td = Path(td)
-        shutil.copytree(root / "click" / "src", td / "src")
+        shutil.copytree(repo / "src", td / "src")
         subprocess.run(["git", "apply", str(patch)], cwd=td, check=True, capture_output=True)
         tdir = td / "t"
         (tdir / "tests").mkdir(parents=True)
         shutil.copy(cand / "tests" / "test_feature.py", tdir / "tests" / "test_feature.py")
-        shutil.copy(root / "click" / "pyproject.toml", tdir / "pyproject.toml")  # click's pytest settings
+        shutil.copy(repo / "pyproject.toml", tdir / "pyproject.toml")  # click's pytest settings
 
         added = added_lines(patch.read_text(encoding="utf-8"))
         files = {rel: td / rel for rel in added if rel.endswith(".py")}
@@ -227,14 +231,21 @@ def check(root: Path, tid: str) -> dict:
 
 
 def main() -> None:
-    root = Path(sys.argv[1]).resolve()  # absolute: git apply runs inside the temp folder
-    ids = sys.argv[2:] or sorted(p.name for p in (root / "candidates").iterdir() if p.is_dir())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", type=Path)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("ids", nargs="*")
+    args = parser.parse_args()
+    root = args.root.resolve()
+    repo = (args.repo or root / "click").resolve()
+    ids = args.ids or sorted(p.name for p in (root / "candidates").iterdir() if p.is_dir())
     out_path = root / "evidence" / "mutation_local.json"
     out_path.parent.mkdir(exist_ok=True)
     report = json.loads(out_path.read_text(encoding="utf-8")) if out_path.is_file() else {}
     for tid in ids:
         t0, TIMEOUTS[0] = time.monotonic(), 0
-        r = check(root, tid)
+        r = check(root, tid, repo)
+        r["_inputs"] = quality_inputs(root / "candidates" / tid, repo)
         r["seconds"], r["timeouts"] = round(time.monotonic() - t0, 1), TIMEOUTS[0]
         report[tid] = r
         m, c = r["mutation"], r["patch_coverage"]

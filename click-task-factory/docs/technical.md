@@ -30,10 +30,24 @@ free and keeps documented manual fixes. `--replay` serves every LLM answer from 
 
 ## 3. Key design decisions
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8da0bd4feb441887d3445bff6e805f40f479c7d445138cc1c2b2a30ac98af43e -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:253c1c9fad422695f4be4b91f73e06d9306f01e8c30b9b03a596c2dad48f8a16 -->
+
+The LLM gateway serializes budget checks for calls sharing a cache. It estimates input usage and uses configured
+rates, so provider billing after a lost response or changed prices can exceed the estimate.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 | Decision | Why |
 |---|---|
 | **Blind tests.** The test agent never sees the solution, `context.md` or `facts.md` (its inputs' hashes are recorded in `tests_report.json`). | The tests can only check what the spec states, so a passing reference solution shows the spec is complete. Experiment T30: giving the agent the solution did **not** make stronger tests (mutation 0.844 non-blind vs 0.853 blind). |
-| **One gateway for every LLM call** (`factory/llm.py`): disk cache keyed by sha256(model, system, prompt, temperature), spend ledger, hard dollar and token caps, automatic backup model on provider outage | Identical reruns cost $0, judges can replay without keys, and spend can't run past the cap. |
 | **Reader → writer spec flow** (two calls) | Writers that saw only the idea copied wrong facts, such as the exact error lines. Judged by results (T25): two-call specs led to 9/10 passing solutions, one-call specs to 7/9. Extra cost is about $0.0005 per spec. |
 | **Context pack built with `ast`**, not an LLM summary | Summaries drop or invent details. Real source is exact and free. |
 | **Real rendered `--help` output** for help-output features | Even with the layout code in the pack, models guessed section order and metavars wrong (T26). Real output fixed this (T27/T28). |
@@ -139,7 +153,13 @@ with `FACTORY_MODEL_<STAGE>`.
 | Pipeline LLM calls | **$1.02** | `cache/ledger.jsonl`, summed in `evidence/report.md` (every call made through `factory/llm.py`) |
 | Re-running the pipeline | **$0** | `--replay` answers every call from `cache/` |
 
-The budget cap in `.env.example` (`FACTORY_BUDGET_USD=8.0`) stops the pipeline before it can overspend.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:d0375fc5e4039b3649746c55bca2df1caec172c10f146099be77fb0828507dcd -->
+
+The budget check in `.env.example` (`FACTORY_BUDGET_USD=8.0`) serializes calls sharing a cache. It estimates input usage and uses configured rates, so it cannot guarantee provider billing for changed prices or responses lost after a request is billed.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## 10. Known limits
 

@@ -46,6 +46,7 @@ class RunResult(_Contract):
     repair_attempts: int = Field(default=0, ge=0)
     harbor_version: str = ""
     logs_dir: str = ""
+    artifact_hashes: dict[str, str] | None = None  # absent in historical results
 
     @property
     def valid(self) -> bool:

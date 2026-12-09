@@ -6,8 +6,8 @@ What this wrapper guarantees:
 - Cache: each response is stored in cache/<sha256>.json; an identical call is free.
 - Replay: FACTORY_REPLAY=1 answers only from the cache and raises NotInCache otherwise (no key needed).
 - Ledger: every paid call appends a row to cache/ledger.jsonl, so spend survives restarts.
-- Budget: FACTORY_BUDGET_USD and FACTORY_TOKEN_BUDGET are hard caps, checked BEFORE each paid call
-  against a worst-case estimate for that call.
+- Budget: calls sharing a cache serialize checks against estimated usage and configured rates.
+  Provider billing for lost responses or changed rates can exceed those estimates.
 - Truncation: a response cut off at max_tokens raises Truncated and is not cached. Its tokens were
   still billed by the provider, so they ARE written to the ledger (flagged truncated) to keep the
   spend total honest.
@@ -215,8 +215,8 @@ def spend_report() -> dict:
 # ----------------------------------------------------------------------------- budget
 
 def _estimate_tokens(text: str) -> int:
-    """Conservative token estimate (about 3 characters per token) for the pre-call budget check."""
-    return len(text) // 3 + 1
+    """Upper estimate based on UTF-8 bytes plus message framing allowance."""
+    return len(text.encode("utf-8")) + 1024
 
 
 def _check_budget(model: str, text: str, max_tokens: int) -> None:
@@ -509,6 +509,18 @@ def call(prompt: str, *, model: str | None = None, stage: str = "default", syste
 
 
 def _paid_call(model: str, prompt: str, stage: str, system: str, temperature: float, max_tokens: int) -> str:
+    # Hold the lock through provider completion and ledger append. All processes using
+    # this cache share the same cap, and a waiting duplicate can reuse the result.
+    from filelock import FileLock
+    cache_dir().mkdir(parents=True, exist_ok=True)
+    with FileLock(str(cache_dir() / ".budget.lock")):
+        cached = _cached(model, system, prompt, temperature)
+        if cached is not None:
+            return cached
+        return _paid_call_locked(model, prompt, stage, system, temperature, max_tokens)
+
+
+def _paid_call_locked(model: str, prompt: str, stage: str, system: str, temperature: float, max_tokens: int) -> str:
     key = cache_key(model, system, prompt, temperature)
     path = cache_dir() / f"{key}.json"
     _check_budget(model, system + prompt, max_tokens)

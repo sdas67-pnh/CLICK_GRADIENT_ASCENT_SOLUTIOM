@@ -90,7 +90,7 @@ def _load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-def run_quality_scripts(root: Path, ids: list[str], *, echo=print, log: RunLog | None = None) -> None:
+def run_quality_scripts(root: Path, ids: list[str], *, repo: Path | None = None, echo=print, log: RunLog | None = None) -> None:
     """Free local checks: oracle pre-check, flakiness (3+3 runs), mutation + patch coverage."""
     import contextlib
 
@@ -98,13 +98,14 @@ def run_quality_scripts(root: Path, ids: list[str], *, echo=print, log: RunLog |
         echo(f"[quality] {script} ({len(ids)} candidates)")
         ctx = log.step("quality", script=script, candidates=len(ids)) if log else contextlib.nullcontext({})
         with ctx as rec:
-            r = subprocess.run([sys.executable, str(root / "scripts" / script), str(root), *ids],
+            r = subprocess.run([sys.executable, str(root / "scripts" / script), "--repo", str(Path(repo or root / "click").resolve()), str(root), *ids],
                                cwd=root, capture_output=True, text=True, timeout=3600)
             rec["exit_code"] = r.returncode
             if r.returncode != 0:
                 rec["status"] = "failed"
                 rec["error_tail"] = (r.stderr or r.stdout)[-400:]
                 echo(f"[quality] {script} FAILED: {(r.stderr or r.stdout)[-400:]}")
+                raise RuntimeError(f"quality check failed: {script}")
 
 
 def manual_fix_counts(root: Path) -> dict[str, int]:
@@ -119,9 +120,9 @@ def manual_fix_counts(root: Path) -> dict[str, int]:
     return counts
 
 
-def harbor_result(root: Path, tid: str) -> dict | None:
+def harbor_result(root: Path, tid: str, candidates_dir: Path | None = None, evidence_dir: Path | None = None) -> dict | None:
     """The Harbor evidence/<id>/run_result.json, checked with the RunResult contract, or None."""
-    path = root / "evidence" / tid / "run_result.json"
+    path = (evidence_dir or root / "evidence") / tid / "run_result.json"
     if not path.is_file():
         return None
     from factory.schemas import RunResult
@@ -129,10 +130,15 @@ def harbor_result(root: Path, tid: str) -> dict | None:
         rr = RunResult.model_validate_json(path.read_text(encoding="utf-8"))
     except Exception as e:  # a bad file is reported, never treated as valid
         return {"error": f"invalid run_result.json: {e}"[:300], "valid": False}
-    return {**rr.model_dump(), "valid": rr.valid}
+    from factory.config import BASE_COMMIT
+    from factory.evidence import artifact_hashes
+    actual = artifact_hashes((candidates_dir or root / "candidates") / tid)
+    matched = bool(actual and rr.artifact_hashes == actual and rr.task_id == tid and rr.base_commit == BASE_COMMIT)
+    return {**rr.model_dump(), "valid": rr.valid and matched,
+            "error": "Harbor evidence is missing or mismatches current artifacts/base commit" if not matched else None}
 
 
-def local_results(root: Path, ids: list[str], candidates_dir: Path | None = None) -> dict[str, dict]:
+def local_results(root: Path, ids: list[str], candidates_dir: Path | None = None, repo: Path | None = None) -> dict[str, dict]:
     """Combine every free check into evidence/<id>/local_result.json and return them."""
     cands = Path(candidates_dir) if candidates_dir else root / "candidates"
     ev = root / "evidence"
@@ -141,12 +147,19 @@ def local_results(root: Path, ids: list[str], candidates_dir: Path | None = None
     mut = _load(ev / "mutation_local.json")
     leak = _load(ev / "leak_check.json").get("candidates", {})
     fixes = manual_fix_counts(root)
+    from factory.evidence import quality_inputs
     out = {}
     for tid in ids:
         cand = cands / tid
         feat = _load(cand / "feature.json")
         f2p = _load(cand / "tests" / "fail_to_pass.json") if (cand / "tests" / "fail_to_pass.json").is_file() else []
         o, fl, m = oracle.get(tid, {}), flake.get(tid, {}), mut.get(tid, {})
+        inputs = quality_inputs(cand, Path(repo or root / "click"))
+        fresh = bool(inputs and all(record.get("_inputs") == inputs for record in (o, fl, m)))
+        # Do not display or use metrics from different validation inputs.
+        o = o if inputs and o.get("_inputs") == inputs else {}
+        fl = fl if inputs and fl.get("_inputs") == inputs else {}
+        m = m if inputs and m.get("_inputs") == inputs else {}
         res = {
             "task_id": tid,
             "category": feat.get("category", ""),
@@ -162,10 +175,10 @@ def local_results(root: Path, ids: list[str], candidates_dir: Path | None = None
             "patch_coverage": m.get("patch_coverage", {}).get("ratio"),
             "leak": leak.get(tid, {}).get("verdict", "not checked"),
             "manual_fixes": fixes.get(tid, 0),
-            "harbor": harbor_result(root, tid),
+            "harbor": harbor_result(root, tid, cands),
         }
         ms = res["mutation_score"]
-        res["locally_valid"] = bool(res["has_solution"] and res["has_tests"] and res["local_oracle_ok"]
+        res["locally_valid"] = bool(fresh and res["has_spec"] and res["has_solution"] and res["has_tests"] and res["local_oracle_ok"]
                                     and res["local_nop_ok"] and res["flake_stable"]
                                     and ms is not None and ms >= MUTATION_REJECT and res["leak"] != "RED")
         h = res["harbor"]

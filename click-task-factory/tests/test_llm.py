@@ -331,3 +331,29 @@ def test_replay_repair_match_ambiguous_is_a_miss(fake, monkeypatch):
     monkeypatch.setenv("FACTORY_REPLAY", "1")
     with pytest.raises(llm.NotInCache):
         llm.call(_repair("three"), stage="solution")
+
+
+def test_concurrent_calls_cannot_both_spend_same_budget(monkeypatch):
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    entered = threading.Event()
+    release = threading.Event()
+    calls = []
+    def provider(*args):
+        calls.append(1)
+        entered.set()
+        assert release.wait(5)
+        return llm.Response("ok", 0, 600000)
+    monkeypatch.setattr(llm, "_provider_call", provider)
+    monkeypatch.setitem(llm.PRICES, "test-model", (0, 1, 0))
+    monkeypatch.setenv("FACTORY_BUDGET_USD", "1")
+    monkeypatch.setenv("FACTORY_TOKEN_BUDGET", "2000000")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(llm.call, "one", model="test-model", max_tokens=600000)
+        assert entered.wait(5)
+        second = pool.submit(llm.call, "two", model="test-model", max_tokens=600000)
+        release.set()
+        assert first.result(timeout=5) == "ok"
+        with pytest.raises(llm.BudgetExceeded):
+            second.result(timeout=5)
+    assert len(calls) == 1 and llm.spent_usd() == pytest.approx(0.6)

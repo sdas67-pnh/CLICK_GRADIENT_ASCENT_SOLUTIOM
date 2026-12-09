@@ -25,7 +25,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from factory import llm, prompts
+from factory import llm, prompts, sandbox
 
 PROMPT_VERSION = "v1"
 STAGE = "tests"
@@ -286,10 +286,10 @@ def nop_check(repo: Path, code: str) -> NopCheckResult:
             "PYTHONHASHSEED": "0",  # stable output -> stable repair prompts (replay keys)
         }
         try:
-            r = subprocess.run(
+            r = sandbox.run(
                 [sys.executable, "-m", "pytest", f"tests/{TEST_FILE_NAME}", "-q",
                  "-p", "no:cacheprovider", f"--junitxml={xml_path}"],
-                cwd=tmp, env=env, capture_output=True, text=True, timeout=NOP_TIMEOUT,
+                cwd=Path(tmp), env=env, timeout=NOP_TIMEOUT, readonly=(Path(repo) / "src",),
             )
         except subprocess.TimeoutExpired:
             res.collection_error = f"timed out after {NOP_TIMEOUT}s"

@@ -26,7 +26,7 @@ import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from factory import llm, prompts
+from factory import llm, prompts, sandbox
 from factory.schemas import Feature
 
 PROMPT_VERSION = "v1"
@@ -166,8 +166,7 @@ def local_check(repo: Path, patched: dict[str, str], spec_text: str, *, run_suit
             script = Path(tmp) / f"example_{n}.py"
             script.write_text(code, encoding="utf-8", newline="\n")
             try:
-                r = subprocess.run([sys.executable, str(script)], cwd=tmp, env=env, capture_output=True,
-                                   text=True, timeout=EXAMPLE_TIMEOUT)
+                r = sandbox.run([sys.executable, str(script)], cwd=Path(tmp), env=env, timeout=EXAMPLE_TIMEOUT)
                 if r.returncode != 0:
                     res.examples_failed.append(f"example {n}: {(r.stderr or r.stdout).strip()[-700:]}")
             except subprocess.TimeoutExpired:
@@ -175,9 +174,8 @@ def local_check(repo: Path, patched: dict[str, str], spec_text: str, *, run_suit
         if run_suite:
             res.suite_ran = True
             try:
-                r = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q", "-x", "-p", "no:cacheprovider",
-                                    "-m", "not stress"], cwd=ws, env=env, capture_output=True, text=True,
-                                   timeout=SUITE_TIMEOUT)
+                r = sandbox.run([sys.executable, "-m", "pytest", "tests", "-q", "-x", "-p", "no:cacheprovider",
+                                 "-m", "not stress"], cwd=ws, env=env, timeout=SUITE_TIMEOUT)
                 lines = [ln for ln in r.stdout.strip().splitlines() if ln.strip()]
                 res.suite_ok = r.returncode == 0
                 res.suite_summary = (lines[-1] if lines else r.stderr.strip()[-300:])

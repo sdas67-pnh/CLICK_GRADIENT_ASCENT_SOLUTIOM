@@ -18,9 +18,21 @@ scores it **nop = 0.0** (empty answer) and **oracle = 1.0** (reference solution)
 | a judge or reviewer | this file, `evidence/report.md` (results), `docs/technical.md` (design and decisions) |
 | changing the pipeline | `docs/technical.md`, `docs/models_used.md`, `docs/manual_fixes.md` |
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f9590596c8f6b05b0d7022106fe3a13d6df25b3e3cd943d020abb8b11b588dcd -->
+
 ## Setup
 
-Python 3.11+ (developed on 3.14; the 184 offline tests also pass on 3.11).
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:789c88b08ab4f77fbd7af16cabae763617f9232dc09a7a74f1b60224f7061126 -->
+
+Python 3.11+ and Linux with `bwrap` (bubblewrap, including user and network namespaces) are required to execute generated examples and tests. These checks fail closed if isolation cannot start. They run without provider credentials or network access, with only runtime directories and a temporary workspace visible.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ```bash
 git clone <this repo> && cd <this repo>
@@ -47,19 +59,40 @@ This runs the whole pipeline from the response cache (`cache/`). It costs **$0**
 
    Each of these steps is skipped when its output already exists. `--force` regenerates it, which costs money unless the answer is cached and overwrites documented manual fixes.
 
-   **Replay note:** the pipeline has two spec flows. 8 of the 10 specs (including all five selected tasks) use the
-   one-call flow (`prompt_version: v1` in each `spec_lint.json`); 2 use the two-call reader -> writer flow (v2),
-   which is the default (test T25). `--replay` reuses the saved specs, so the command above works and gives the same
-   five. `--replay --force` rebuilds the two v2 candidates (`click-argument-show-default`, `click-option-max-count`)
-   from the cache; for the other eight it stops with `NotInCache`, because their cached answers are for the v1 flow.
-   Rebuilding them with v2 needs new paid calls (without `--replay`).
 4. Free local checks: the oracle pre-check, flakiness (3 runs + 3 runs), mutation score and patch coverage.
 5. Selection: one task per category (`evidence/selection.json`).
 6. `evidence/report.md`.
 
-Without `--replay`, the same command calls the LLM only for missing outputs, under the hard caps in `.env`
-(`FACTORY_BUDGET_USD`, `FACTORY_TOKEN_BUDGET`). Useful options: `--id <candidate>` (repeatable), `--no-quality`,
-`--n 5`.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:61c78105a67601f9e2ffa30a4abdcb3736abf7dc23034ffcf05ae10590db5e1f -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b3d62ada64969f4c1dd3d03c68c336d241a708e782050e2394e15057eb36eeb7 -->
+
+Replay uses the saved specs. The checked-in Harbor and local results lack input fingerprints and are historical;
+rerun validation before selecting tasks. Forced replay can regenerate the two v2 candidates
+`click-argument-show-default` and `click-option-max-count`; the other eight need new model calls.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c09e8cebc36c47e9adbaa457b8ff0d23866025d9a49dcdad5b485a15523be469 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f484a216a2974adfceef6f0a3c4bf54b75be72237e7010d87d43b4af3315987c -->
+
+Without `--replay`, the same command calls the LLM only for missing outputs, using the budget limits in `.env`
+(`FACTORY_BUDGET_USD`, `FACTORY_TOKEN_BUDGET`). Calls sharing a cache serialize budget checks and ledger writes.
+Costs use configured rates and estimated input tokens; provider pricing changes or a billed request whose response
+is lost can exceed the estimate. Options include `--id <candidate>` (repeatable), `--no-quality`, and `--n 5`.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Single stages: `python -m factory.run <analyze|ideate|spec|solution|tests|context|compare|lint-spec|select|report> --help`.
 
@@ -92,13 +125,24 @@ tasks/<id>/
 Reward (hackathon rule, in `tests/grade.py`): any `pass_to_pass` test fails -> 0.0; otherwise the share of
 `fail_to_pass` tests that pass. One pytest run from click's root, so click's `pyproject.toml` applies.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:79c1e57e14769e2cc4086ce7d551db33c04411c14b841990c05ca0e5524e04cc -->
+
 Reproduce (Linux or WSL2 with Docker, Harbor 0.25.x on PATH):
 
 ```bash
 pip install "harbor==0.25.*"
-harbor run -p tasks/click-json-type -a nop    -k 1 -o harbor_out --no-delete -y   # 0.0
-harbor run -p tasks/click-json-type -a oracle -k 1 -o harbor_out --no-delete -y   # 1.0
+python scripts/build_harbor_tasks.py --out tasks --p2p evidence/harbor/pass_to_pass.json click-json-type
+python scripts/run_harbor_validation.py --task tasks/click-json-type --agent nop --out evidence/harbor/harbor_out
+python scripts/run_harbor_validation.py --task tasks/click-json-type --agent oracle --out evidence/harbor/harbor_out
 ```
+
+Run oracle twice more for the repeat checks. The wrapper records the package fingerprints alongside each Harbor job;
+`record_harbor_results.py` requires these records and rejects mixed inputs. The checked-in Harbor matrix predates
+fingerprints and remains historical evidence; new runs are required to establish validity for current artifacts.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Rebuild the folders: `python3 scripts/build_harbor_tasks.py --out tasks --p2p evidence/harbor/pass_to_pass.json <ids>`
 (run on Linux so files keep LF endings). Record results: `python scripts/record_harbor_results.py
